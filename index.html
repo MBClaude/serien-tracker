@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 14 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 15 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -278,7 +278,8 @@ details.more .cards{margin-top:12px}
   function pick(l){return l.filter(function(x){return x.site==='YouTube'&&x.type==='Trailer'})[0]||l.filter(function(x){return x.site==='YouTube'&&x.type==='Teaser'})[0]}
   function info(show){
     if(!TM)return Promise.resolve(null);
-    if(cache[show.id]&&cache[show.id].st!==undefined)return Promise.resolve(cache[show.id]);
+    var old=cache[show.id];
+    if(old&&old.st!==undefined&&Date.now()-(old.ts||0)<2.6e8)return Promise.resolve(old);
     return tmGet('/search/tv','query='+encodeURIComponent(show.title)+'&language=de-DE').then(function(r){
       var hit=(r.results||[])[0];if(!hit)return null;
       var det=tmGet('/tv/'+hit.id,'language=de-DE').then(function(d){
@@ -294,11 +295,11 @@ details.more .cards{margin-top:12px}
         return det.then(function(dd){return {t:t,dd:dd}});
       }).then(function(x){
         var t=x.t,dd=x.dd;
-        var o={img:hit.backdrop_path||hit.poster_path||'',yt:t?t.key:'',y:dd.y,rel:dd.rel,tot:dd.tot,st:dd.st};
+        var o={img:hit.backdrop_path||hit.poster_path||'',yt:t?t.key:'',y:dd.y,rel:dd.rel,tot:dd.tot,st:dd.st,ts:Date.now()};
         cache[show.id]=o;try{localStorage.setItem('serien.tmdb',JSON.stringify(cache))}catch(e){}
         return o;
       });
-    }).catch(function(){return null});
+    }).catch(function(){return old||null});
   }
   function media(show){
     var box=el('div',{class:'media',hidden:true});
@@ -331,11 +332,12 @@ details.more .cards{margin-top:12px}
     return wrap;
   }
   function seasonsUI(show){
-    var m=mine(show.id),k=m.seen||0,n=show.seasons;
+    var m=mine(show.id),k=m.seen||0,n=show.seasons,ci=cache[show.id];
+    if(!n&&ci&&ci.rel)n=ci.rel;
     var box=el('div',{class:'seasons'});
     function setSeen(v){
       var p={seen:v},st=m.status||'';
-      if(n&&v>=n&&n>0)p.status='seen';
+      if(n&&v>=n&&n>0&&!(ci&&ci.st==='run'))p.status='seen';
       else if(v>0&&(st===''||st==='want'))p.status='watching';
       save(show,p);
     }
@@ -352,7 +354,9 @@ details.more .cards{margin-top:12px}
     return box;
   }
   function progressText(show){
-    var m=mine(show.id),k=m.seen||0,n=show.seasons;
+    var m=mine(show.id),k=m.seen||0,n=show.seasons,ci=cache[show.id];
+    if(!n&&ci&&ci.rel)n=ci.rel;
+    if(ci&&ci.st==='run'&&k>0&&k>=n)return el('span',{class:'progress'},el('strong',{text:'Auf dem neuesten Stand.'}),' Du wirst benachrichtigt, sobald Staffel '+(k+1)+' erscheint.');
     if(m.status==='skip')return el('span',{class:'progress',text:'Abgehakt, wird nicht mehr vorgeschlagen.'});
     if(n&&k>=n)return el('span',{class:'progress'},el('strong',{text:'Alle bisherigen Staffeln gesehen.'}));
     if(k>0)return el('span',{class:'progress'},'Weiter mit ',el('strong',{text:'Staffel '+(k+1)}),n?' von '+n+'.':'.');
@@ -367,6 +371,7 @@ details.more .cards{margin-top:12px}
     var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(show.title+' Trailer deutsch');
     var links=(TM&&!show.compact)?[]:[el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')];
     var rows=[el('div',{class:'trow'},sel,stars(show),links)];
+    if(m.rating>0&&!(m.seen>0)&&show.seasons!==0)rows.push(el('div',{class:'trow'},el('span',{class:'progress',text:'Hake unten die gesehenen Staffeln ab, dann meldet die App neue Staffeln.'})));
     if(show.seasons!==0){rows.push(el('div',{class:'trow'},seasonsUI(show)));var pt=progressText(show);if(pt)rows.push(el('div',{class:'trow'},pt))}
     return el('div',{class:'track'},rows);
   }
@@ -432,8 +437,35 @@ details.more .cards{margin-top:12px}
     return el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:title}),el('span',{text:sub})),el('div',{class:'cards'},cards));
   }
 
+  function newSeasons(){
+    var ids=Object.keys(S.mine).filter(function(id){var m=S.mine[id];return m.seen>0&&m.status!=='skip'});
+    if(!ids.length||!TM)return null;
+    var box=el('section',{class:'sec',hidden:true});
+    var list=el('div',{class:'cards'}),wait=el('p',{class:'meta'});
+    Promise.all(ids.map(function(id){var m=S.mine[id];return info({id:id,title:m.title||id}).then(function(o){return {m:m,o:o}})})).then(function(rs){
+      var fresh=[],waiting=[];
+      rs.forEach(function(r){
+        var o=r.o,k=r.m.seen||0;if(!o||!o.tot||o.st==='end')return;
+        if(o.rel>k)fresh.push({m:r.m,k:k,rel:o.rel});else if(o.st==='run')waiting.push(r.m.title+' (Staffel '+(k+1)+')');
+      });
+      if(!fresh.length&&!waiting.length)return;
+      box.hidden=false;
+      fresh.forEach(function(f){
+        var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(f.k+1)+' Trailer deutsch');
+        list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
+          el('p',{class:'note',text:(f.rel-f.k===1?'Staffel '+(f.k+1)+' ist erschienen.':'Staffeln '+(f.k+1)+' bis '+f.rel+' sind erschienen.')+' Du bist bei Staffel '+f.k+'.'}),
+          el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')));
+      });
+      if(waiting.length)wait.textContent='Du wartest auf: '+waiting.join(', ')+'.';
+      if(!fresh.length)list.hidden=true;
+    });
+    box.appendChild(el('div',{class:'sec-head'},el('h2',{text:'Neue Staffeln für dich'}),el('span',{text:'Staffeln, die du noch nicht gesehen hast'})));
+    box.appendChild(list);box.appendChild(wait);
+    return box;
+  }
   function viewWoche(root){
     var sc=DATA.sections,out=[];
+    out.push(newSeasons());
     function build(key,opt){
       return (sc[key]||[]).map(function(it){var s=withId(it.id,DATA.shows);return s&&visible(s)?card(s,it,opt):null}).filter(Boolean);
     }

@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 19 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 20 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -104,6 +104,8 @@ button,select,input{font:inherit;color:inherit}
 .meta{font-size:13px;color:var(--muted)}
 .card h3{font-size:28px}
 .card p{margin:0}
+.wlist{margin-top:8px}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;margin-top:10px}
 .acts.sub{gap:16px;margin-top:8px}
 .btn.small{padding:6px 10px;font-size:13px}
@@ -477,9 +479,8 @@ details.more .cards{margin-top:12px}
       }
       if(waiting.length){
         var wd=el('details',{class:'more'},el('summary',{text:'Du wartest auf neue Staffeln ('+waiting.length+')'}));
-        wd.appendChild(el('p',{class:'meta',text:'Tippe auf ✕, wenn dich neue Staffeln einer Serie nicht interessieren.'}));
-        var wl=el('div',{class:'acts'});
-        waiting.forEach(function(w){wl.appendChild(el('button',{class:'btn small',type:'button','aria-label':w.title+' nicht mehr melden',text:w.title+' ✕',onclick:function(){save({id:w.id,title:w.title},{nofollow:1})}}))});
+        var wl=el('div',{class:'wlist'});
+        waiting.forEach(function(w){wl.appendChild(el('div',{class:'wrow'},el('span',{text:w.title+' · Staffel '+((w.seen||0)+1)}),el('button',{class:'lnk',type:'button','aria-label':w.title+' nicht mehr melden',text:'Nicht melden',onclick:function(){save({id:w.id,title:w.title},{nofollow:1})}})))});
         wd.appendChild(wl);box.appendChild(wd);
       }
       if(catchup.length){

@@ -44,6 +44,11 @@ button,select,input{font:inherit;color:inherit}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .chipbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
 .chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;color:var(--muted)}
+.panel[hidden]{display:none}
+.panel p{margin:0 0 8px}.panel ol{margin:0 0 10px;padding-left:20px}
+.panel input{flex:1 1 220px;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .hide{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:8px 0 0}
 .hide input{width:18px;height:18px;accent-color:var(--accent)}
 </style>
@@ -51,12 +56,22 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <button class="btn" id="export" type="button" hidden>Bewertungen kopieren</button>
+    <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
   <span class="sync" id="sync">Verbinde mit deinem Speicher</span>
 </header>
 
+<section class="panel" id="syncpanel" hidden>
+  <p>Damit Bewertungen automatisch gespeichert werden, auch für Claudes Wochen-Tipps, braucht die App einmal einen GitHub-Schlüssel. Er darf nur dieses eine Repository ändern und bleibt nur auf diesem Gerät.</p>
+  <ol>
+    <li>GitHub öffnen, Profilbild, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+    <li>Repository access: Only select repositories, dann serien-tracker wählen.</li>
+    <li>Repository permissions, Contents auf Read and write stellen. Token erzeugen und kopieren.</li>
+    <li>Hier einfügen und speichern.</li>
+  </ol>
+  <div class="trow"><input type="password" id="ghtoken" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off"><button class="btn main" id="ghsave" type="button">Speichern</button><button class="btn" id="ghoff" type="button">Ausschalten</button></div>
+</section>
 <nav class="tabs" role="tablist" aria-label="Bereiche">
   <button class="tab" role="tab" id="tab-woche" data-tab="woche">Diese Woche</button>
   <button class="tab" role="tab" id="tab-klassiker" data-tab="klassiker">Klassiker</button>
@@ -146,7 +161,7 @@ details.more .cards{margin-top:12px}
 (function(){
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
   var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Nicht mein Ding']];
-  var S={tab:'woche',prov:'all',hide:false,mine:{},loaded:false};
+  var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false};
   var DATA=null,ALL=null,db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
 
@@ -169,10 +184,64 @@ details.more .cards{margin-top:12px}
   function setSync(t,bad){var s=$('sync');s.textContent=t;s.className='sync'+(bad?' bad':'')}
 
   /* Speichern: im Browser dieses Geräts */
-  function persist(){try{localStorage.setItem('serien.mine',JSON.stringify(S.mine))}catch(e){setSync('Speichern im Browser nicht möglich.',true)}}
+  function persistLocal(){try{localStorage.setItem('serien.mine',JSON.stringify(S.mine))}catch(e){setSync('Speichern im Browser nicht möglich.',true)}}
+  function persist(){persistLocal();schedulePush()}
+
+  /* Abgleich mit GitHub (optional, Schlüssel nur auf diesem Gerät) */
+  var GH_REPO='MBClaude/serien-tracker',GH_PATH='data/profile.json',pushTimer=null,pushing=false;
+  function ghToken(){try{return localStorage.getItem('serien.gh')||''}catch(e){return ''}}
+  function ghApi(method,body){
+    var u='https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_PATH+(method==='GET'?'?ref=main&t='+Date.now():'');
+    return fetch(u,{method:method,headers:{Authorization:'Bearer '+ghToken(),Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j}},function(){return {ok:r.ok,status:r.status,j:{}}})});
+  }
+  function mergeRemote(list){
+    var ch=false;
+    (list||[]).forEach(function(r){
+      if(!r||!r.id)return;var l=S.mine[r.id];
+      if(!l||(r.updated||'')>=(l.updated||'')){var n=Object.assign({},l||{},r);if(JSON.stringify(n)!==JSON.stringify(l)){S.mine[r.id]=n;ch=true}}
+    });
+    return ch;
+  }
+  function decodeRemote(g){try{return JSON.parse(decodeURIComponent(escape(atob(g.j.content.replace(/\n/g,'')))))}catch(e){return null}}
+  function ghPull(){
+    if(!ghToken())return Promise.resolve();
+    return ghApi('GET').then(function(g){
+      if(g.status===401||g.status===403){setSync('GitHub-Schlüssel wird abgelehnt. Prüfe ihn unter Sync einrichten.',true);return}
+      if(!g.ok)return;
+      var rp=decodeRemote(g);
+      if(rp&&mergeRemote(rp.serien)){persistLocal();render()}
+      setSync('Mit GitHub abgeglichen');
+    }).catch(function(){setSync('GitHub nicht erreichbar, Stand bleibt auf diesem Gerät.',true)});
+  }
+  function schedulePush(){
+    if(!ghToken())return;
+    setSync('Wird gespeichert …');
+    clearTimeout(pushTimer);pushTimer=setTimeout(function(){pushNow(0)},2000);
+  }
+  function pushNow(tries){
+    if(pushing){pushTimer=setTimeout(function(){pushNow(tries)},1500);return}
+    pushing=true;
+    ghApi('GET').then(function(g){
+      var sha=g.ok?g.j.sha:undefined;
+      if(g.ok){var rp=decodeRemote(g);if(rp)mergeRemote(rp.serien)}
+      persistLocal();
+      var list=Object.keys(S.mine).map(function(k){return S.mine[k]}).sort(function(a,b){return (a.title||'').localeCompare(b.title||'','de')});
+      var out={hinweis:'Wird von der App gepflegt. Nicht von Hand ändern.',updated:new Date().toISOString().slice(0,10),serien:list};
+      var body={message:'Bewertungen aktualisiert',content:btoa(unescape(encodeURIComponent(JSON.stringify(out,null,1)))),branch:'main'};
+      if(sha)body.sha=sha;
+      return ghApi('PUT',body);
+    }).then(function(p){
+      pushing=false;
+      if(p.ok)setSync('Gespeichert und mit GitHub abgeglichen');
+      else if((p.status===409||p.status===422)&&tries<2)pushNow(tries+1);
+      else if(p.status===401||p.status===403)setSync('GitHub-Schlüssel wird abgelehnt. Prüfe ihn unter Sync einrichten.',true);
+      else setSync('Abgleich mit GitHub fehlgeschlagen. Stand bleibt auf diesem Gerät.',true);
+    }).catch(function(){pushing=false;setSync('GitHub nicht erreichbar, Stand bleibt auf diesem Gerät.',true)});
+  }
   function save(show,patch){
     var cur=Object.assign({id:show.id,title:show.title,provider:show.provider||'',genre:show.genre||''},S.mine[show.id]||{},patch,{updated:new Date().toISOString()});
-    S.mine[show.id]=cur;persist();setSync('Gespeichert auf diesem Gerät');render();
+    S.mine[show.id]=cur;S.pinned[show.id]=1;persist();if(!ghToken())setSync('Gespeichert auf diesem Gerät');render();
   }
 
   /* TMDB: Bild und Trailer je Serie */
@@ -223,7 +292,7 @@ details.more .cards{margin-top:12px}
     for(var i=1;i<=5;i++)(function(n){
       wrap.appendChild(el('button',{class:'star'+(n<=cur?' on':''),type:'button','aria-label':n+' von 5 Sternen','aria-pressed':String(n===cur),text:'★',onclick:function(){
         var r=(cur===n)?0:n;var p={rating:r};
-        if(r>0&&!mine(show.id).status)p.status='seen';
+        if(r>0&&mine(show.id).status!=='watching')p.status='seen';
         save(show,p)}}));
     })(i);
     return wrap;
@@ -299,7 +368,7 @@ details.more .cards{margin-top:12px}
 
   function visible(show){
     if(S.prov!=='all'&&show.provider!==S.prov)return false;
-    if(S.hide&&mine(show.id).status==='seen')return false;
+    if(S.hide&&mine(show.id).status==='seen'&&!S.pinned[show.id])return false;
     return true;
   }
   function withId(id,src){var s=src[id];return s?Object.assign({id:id},s):null}
@@ -332,7 +401,8 @@ details.more .cards{margin-top:12px}
     var sec=section('Beliebteste Serien aller Zeiten','Bei deinen Anbietern',mineL);
     if(sec)root.appendChild(sec);else root.appendChild(el('div',{class:'empty',text:'Bei diesem Anbieter ist noch keine Klassiker-Serie geprüft. Die Liste wächst mit jeder Wochenausgabe.'}));
     if(others.length){
-      var d=el('details',{class:'more'},el('summary',{text:'Nicht in deinen Abos ('+others.length+')'}),el('div',{class:'cards'},others));
+      var d=el('details',{class:'more',open:S.moreOpen},el('summary',{text:'Nicht in deinen Abos ('+others.length+')'}),el('div',{class:'cards'},others));
+      d.addEventListener('toggle',function(){S.moreOpen=d.open});
       root.appendChild(d);
     }
   }
@@ -368,14 +438,16 @@ details.more .cards{margin-top:12px}
     });
     $('hideRow').style.display=S.tab==='meine'?'none':'flex';
     $('addForm').className='add'+(S.tab==='meine'?' on':'');
+    var y=window.pageYOffset;
     var root=$('view');root.textContent='';
     uid=0;
     if(S.tab==='woche')viewWoche(root);else if(S.tab==='klassiker')viewKlassiker(root);else viewMeine(root);
+    window.scrollTo(0,y);
   }
 
-  function setTab(t){S.tab=t;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render();window.scrollTo(0,0)}
+  function setTab(t){S.tab=t;S.pinned={};try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render();window.scrollTo(0,0)}
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'))})});
-  $('hideSeen').addEventListener('change',function(){S.hide=this.checked;render()});
+  $('hideSeen').addEventListener('change',function(){S.hide=this.checked;S.pinned={};try{localStorage.setItem('serien.hide',S.hide?'1':'0')}catch(e){}render()});
   $('addForm').addEventListener('submit',function(e){
     e.preventDefault();
     var t=$('addTitle').value.trim();if(!t)return;
@@ -390,7 +462,7 @@ details.more .cards{margin-top:12px}
     d=d||{};
     var h=location.hash.slice(1);
     S.tab=['woche','klassiker','meine'].indexOf(h)>-1?h:(d.tab||'woche');
-    S.prov=d.prov||'all';S.hide=!!d.hide;$('hideSeen').checked=S.hide;
+    S.prov=d.prov||'all';try{S.hide=localStorage.getItem('serien.hide')!=='0'}catch(e){S.hide=true}$('hideSeen').checked=S.hide;
     if(d.add)$('addTitle').value=d.add;
     start();
   }
@@ -411,18 +483,29 @@ details.more .cards{margin-top:12px}
     var raw=null;try{raw=localStorage.getItem('serien.mine')}catch(e){}
     if(raw){try{S.mine=JSON.parse(raw)||{}}catch(e){S.mine={}}}
     else{
-      Object.keys(DATA.known).forEach(function(id){var k=DATA.known[id];S.mine[id]={id:id,title:k.title,provider:k.provider||'',genre:k.genre||'',status:'seen',seen:k.seasons||0,rating:0,updated:new Date().toISOString()}});
-      persist();
+      Object.keys(DATA.known).forEach(function(id){var k=DATA.known[id];S.mine[id]={id:id,title:k.title,provider:k.provider||'',genre:k.genre||'',status:'seen',seen:k.seasons||0,rating:0,updated:''}});
+      persistLocal();
     }
     setSync('Gespeichert auf diesem Gerät');
     render();
     $('export').hidden=false;
+    $('syncbtn').hidden=false;
+    ghPull();
     $('export').onclick=function(){
       var out=Object.keys(S.mine).map(function(k){var m=S.mine[k];return {id:m.id,title:m.title,status:m.status||'',seen:m.seen||0,rating:m.rating||0}});
       var t=JSON.stringify(out);
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){setSync('Liste kopiert. Füge sie in den Chat mit Claude ein.')}).catch(function(){setSync('Kopieren nicht möglich.',true)});
     };
   }
+
+  $('syncbtn').addEventListener('click',function(){var p=$('syncpanel');p.hidden=!p.hidden});
+  $('ghsave').addEventListener('click',function(){
+    var t=$('ghtoken').value.trim();if(!t)return;
+    try{localStorage.setItem('serien.gh',t)}catch(e){setSync('Schlüssel konnte nicht gespeichert werden.',true);return}
+    $('ghtoken').value='';$('syncpanel').hidden=true;setSync('Gleiche mit GitHub ab …');
+    ghPull().then(function(){pushNow(0)});
+  });
+  $('ghoff').addEventListener('click',function(){try{localStorage.removeItem('serien.gh')}catch(e){}$('syncpanel').hidden=true;setSync('Sync ausgeschaltet, Stand bleibt auf diesem Gerät.')});
 
   boot({});
 })();

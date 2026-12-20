@@ -1,81 +1,800 @@
 {
-  "week": "KW 51",
-  "updated": "20. Dezember 2026",
-  "label": "Probeausgabe",
-  "shows": {
-    "blade-runner-2099": {"title": "Blade Runner 2099", "provider": "pv", "genre": "Sci-Fi", "meta": "Miniserie, 8 Folgen, komplett abrufbar", "seasons": 1, "why": "Düsteres Cyberpunk-Noir mit Michelle Yeoh und Hunter Schafer, fünfzig Jahre nach „Blade Runner 2049“. Alle Folgen sind seit dem 25. November online. Die Kritiken gehen auseinander: kinofans.de gibt 4 von 5 Sternen, Tom’s Guide ist trotz Lob frustriert.", "fits": ["The Expanse", "Foundation"]},
-    "silo": {"title": "Silo", "provider": "at", "genre": "Sci-Fi, Dystopie", "meta": "3 Staffeln, Finalstaffel kommt", "seasons": 3, "why": "Menschen leben in einem riesigen unterirdischen Bunker, draußen ist die Luft tödlich, und jede Antwort wirft neue Fragen auf. Staffel 3 lief vom 3. Juli bis 4. September 2026, Moviejones vergibt 4 von 5 Punkten. Du kannst alle Staffeln am Stück nachholen.", "fits": ["The Last of Us", "The Expanse"]},
-    "pluribus": {"title": "Pluribus", "provider": "at", "genre": "Sci-Fi-Drama", "meta": "Staffel 1 komplett", "seasons": 1, "why": "Neue Serie von Vince Gilligan, dem Schöpfer von „Breaking Bad“. Ein Virus verbindet fast alle Menschen zu einem Bewusstsein, nur wenige bleiben allein. Es war der erfolgreichste Serienstart auf Apple TV. Staffel 2 kommt laut aktuellen Berichten frühestens in der zweiten Hälfte 2027, du kannst also in Ruhe einsteigen.", "fits": ["The Last of Us", "Designated Survivor"]},
-    "ringe-der-macht": {"title": "Die Ringe der Macht", "provider": "pv", "genre": "Fantasy", "meta": "Staffel 3, 8 Folgen, komplett abrufbar", "seasons": 3, "why": "In Staffel 3 tobt der Krieg zwischen Sauron und den Elben, während er den Einen Ring schmieden will. Seit 25. November sind alle acht Folgen da. Der Auftakt landete direkt an der Spitze der Prime-Charts, FILMSTARTS lobt die ersten vier Folgen. Unter Fans bleibt die Serie umstritten.", "fits": ["Herr der Ringe", "The Witcher", "Game of Thrones"]},
-    "jonbenet": {"title": "The Murder of JonBenét Ramsey", "provider": "nf", "genre": "True Crime", "meta": "Miniserie, 8 Folgen", "seasons": 1, "why": "Behandelt den bis heute ungeklärten Mordfall von 1996.", "fits": []},
-    "maxton-hall": {"title": "Maxton Hall, Die Welt zwischen uns", "provider": "pv", "genre": "Liebesdrama", "meta": "Serienfinale (Staffel 3)", "seasons": 3, "why": "Liebesdrama, Platz 1 zum Serienfinale.", "fits": []},
-    "stick": {"title": "Stick", "provider": "at", "genre": "Golf-Comedy", "meta": "Staffel 2", "seasons": 2, "why": "Golf-Comedy, klettert einen Platz nach oben.", "fits": []},
-    "south-park": {"title": "South Park", "provider": "pp", "genre": "Animierte Satire", "meta": "läuft seit Jahren", "seasons": null, "why": "Animierte Satire, hält die Spitze.", "fits": []},
-    "black-doves": {"title": "Black Doves", "provider": "nf", "genre": "Thriller", "meta": "Netflix-Serie", "seasons": null, "why": "Stieg am 13. November direkt auf Platz 1 der Netflix-Charts ein. Ein Thriller um Verrat und Mord, der bei Netflix gut ankommt.", "fits": []},
-    "frisco-king": {"title": "Frisco King", "provider": "pp", "genre": "Drama", "meta": "Staffel 1, 8 Folgen", "seasons": 1, "why": "Neue Serie aus dem Taylor-Sheridan-Universum, bekannt von „Yellowstone“, „Landman“ und „Tulsa King“. Läuft bereits.", "fits": []},
-    "criminal": {"title": "Criminal", "provider": "pv", "genre": "Genre laut Quelle offen", "meta": "Teil 1 am 13.01., Teil 2 am 27.01.", "seasons": 0, "why": "Mit Charlie Hunnam und Emilia Clarke. Die Quelle nennt kein Genre, der Titel spricht für einen Krimi.", "fits": []},
-    "3-body-problem": {"title": "3 Body Problem", "provider": "nf", "genre": "Sci-Fi", "meta": "Staffel 2 startet am 14.01.", "seasons": 1, "why": "Sci-Fi nach den Romanen von Cixin Liu. Passt direkt zu The Expanse und Foundation.", "fits": ["The Expanse", "Foundation"]},
-    "blue-eye-samurai": {"title": "Blue Eye Samurai", "provider": "nf", "genre": "Animation", "meta": "Staffel 2 startet am 19.01.", "seasons": 1, "why": "Animierte Rachegeschichte im Japan der Edo-Zeit, Fortsetzung der ersten Staffel.", "fits": []},
-    "bloodaxe": {"title": "Bloodaxe", "provider": "pv", "genre": "Wikinger-Saga", "meta": "startet am 20.01.", "seasons": 0, "why": "Wikinger-Saga von Michael Hirst, dem Schöpfer von „Vikings“. Eine Option, wenn dir Game of Thrones gefallen hat.", "fits": ["Game of Thrones"]},
-    "neuromancer": {"title": "Neuromancer", "provider": "at", "genre": "Sci-Fi, Cyberpunk", "meta": "10 Folgen, startet am 22.01.", "seasons": 0, "why": "Cyberpunk-Serie nach William Gibsons Romanklassiker mit Callum Turner. Die ersten zwei Folgen erscheinen gleichzeitig zum Start.", "fits": ["The Expanse", "Foundation"]},
-    "fallout": {"title": "Fallout", "provider": "pv", "genre": "Postapokalypse", "meta": "Adaption der Videospielreihe", "seasons": null, "why": "Postapokalyptische Adaption der Videospielreihe, hielt sich lange in den Top 3 der Charts.", "fits": ["The Last of Us"]},
-    "reacher": {"title": "Reacher", "provider": "pv", "genre": "Action-Thriller", "meta": "Spin-off „Neagley“ lief im Herbst", "seasons": null, "why": "Action-Thriller um einen Ex-Militärpolizisten. Das Spin-off „Neagley“ lief im Herbst auf Platz 1.", "fits": []},
-    "for-all-mankind": {"title": "For All Mankind", "provider": "at", "genre": "Sci-Fi-Drama", "meta": "Alternativer Weltraumwettlauf", "seasons": null, "why": "Sci-Fi-Drama über einen alternativen Weltraumwettlauf, Staffel 5 dominierte in diesem Jahr die Charts.", "fits": ["The Expanse"]},
-    "strange-new-worlds": {"title": "Star Trek: Strange New Worlds", "provider": "pp", "genre": "Sci-Fi", "meta": "Staffel 4 lief Juli bis September", "seasons": 4, "why": "Staffel 4 lief von Juli bis September, Staffel 5 soll 2027 kommen.", "fits": ["Foundation"]}
+ "week": "KW 51",
+ "updated": "20. Dezember 2026",
+ "label": "Probeausgabe",
+ "shows": {
+  "blade-runner-2099": {
+   "title": "Blade Runner 2099",
+   "provider": "pv",
+   "genre": "Sci-Fi",
+   "meta": "Miniserie, 8 Folgen, komplett abrufbar",
+   "seasons": 1,
+   "why": "Düsteres Cyberpunk-Noir mit Michelle Yeoh und Hunter Schafer, fünfzig Jahre nach „Blade Runner 2049“. Alle Folgen sind seit dem 25. November online. Die Kritiken gehen auseinander: kinofans.de gibt 4 von 5 Sternen, Tom’s Guide ist trotz Lob frustriert.",
+   "fits": [
+    "The Expanse",
+    "Foundation"
+   ]
   },
-  "sections": {
-    "tipp": [
-      {"id": "blade-runner-2099"}, {"id": "silo"}, {"id": "pluribus"}, {"id": "ringe-der-macht"}
-    ],
-    "woche": [
-      {"id": "jonbenet", "note": "True-Crime-Miniserie, Neueinstieg auf Platz 1 bei Netflix. Behandelt den bis heute ungeklärten Mordfall von 1996.", "flag": "fit", "flagText": "Passt zu Krimi"},
-      {"id": "maxton-hall", "note": "Liebesdrama, Platz 1 bei Prime Video zum Serienfinale (Staffel 3).", "flag": "no", "flagText": "Eher nicht dein Genre"},
-      {"id": "stick", "note": "Golf-Comedy, Staffel 2 klettert einen Platz nach oben.", "flag": "no", "flagText": "Eher nicht dein Genre"},
-      {"id": "south-park", "note": "Animierte Satire, hält die Spitze bei Paramount+.", "flag": "no", "flagText": "Eher nicht dein Genre"}
-    ],
-    "monat": [
-      {"id": "ringe-der-macht", "note": "Start am 11. November mit vier Folgen, Rückkehr an die Chartspitze bei Prime.", "flag": "fit", "flagText": "Passt zu Fantasy"},
-      {"id": "blade-runner-2099", "note": "Seit 25. November komplett online und in den Streaming-Charts weit oben.", "flag": "fit", "flagText": "Passt zu Sci-Fi"},
-      {"id": "black-doves", "note": "Stieg am 13. November direkt auf Platz 1 der Netflix-Charts ein.", "flag": "fit", "flagText": "Passt zu Thriller"}
-    ],
-    "soon": [
-      {"id": "frisco-king", "day": "18", "mon": "Dez"},
-      {"id": "criminal", "day": "13", "mon": "Jan"},
-      {"id": "3-body-problem", "day": "14", "mon": "Jan", "hot": true},
-      {"id": "blue-eye-samurai", "day": "19", "mon": "Jan"},
-      {"id": "bloodaxe", "day": "20", "mon": "Jan"},
-      {"id": "neuromancer", "day": "22", "mon": "Jan", "hot": true}
-    ],
-    "ask": [
-      {"id": "fallout"}, {"id": "reacher"}, {"id": "for-all-mankind"}, {"id": "strange-new-worlds"}
-    ]
+  "silo": {
+   "title": "Silo",
+   "provider": "at",
+   "genre": "Sci-Fi, Dystopie",
+   "meta": "3 Staffeln, Finalstaffel kommt",
+   "seasons": 3,
+   "why": "Menschen leben in einem riesigen unterirdischen Bunker, draußen ist die Luft tödlich, und jede Antwort wirft neue Fragen auf. Staffel 3 lief vom 3. Juli bis 4. September 2026, Moviejones vergibt 4 von 5 Punkten. Du kannst alle Staffeln am Stück nachholen.",
+   "fits": [
+    "The Last of Us",
+    "The Expanse"
+   ]
   },
-  "known": {
-    "game-of-thrones": {"title": "Game of Thrones", "provider": null, "genre": "Fantasy", "meta": "8 Staffeln, läuft in Deutschland bei HBO Max", "seasons": 8},
-    "house-of-the-dragon": {"title": "House of the Dragon", "provider": null, "genre": "Fantasy", "meta": "bei Sky und WOW", "seasons": null},
-    "designated-survivor": {"title": "Designated Survivor", "provider": null, "genre": "Politthriller", "meta": "", "seasons": null},
-    "the-walking-dead": {"title": "The Walking Dead", "provider": null, "genre": "Horror, Postapokalypse", "meta": "", "seasons": null},
-    "the-expanse": {"title": "The Expanse", "provider": "pv", "genre": "Sci-Fi", "meta": "", "seasons": null},
-    "the-witcher": {"title": "The Witcher", "provider": "nf", "genre": "Fantasy", "meta": "", "seasons": null},
-    "foundation": {"title": "Foundation", "provider": "at", "genre": "Sci-Fi", "meta": "", "seasons": null},
-    "peaky-blinders": {"title": "Peaky Blinders", "provider": "nf", "genre": "Krimi", "meta": "", "seasons": null},
-    "ozark": {"title": "Ozark", "provider": "nf", "genre": "Krimi, Thriller", "meta": "", "seasons": null},
-    "the-last-of-us": {"title": "The Last of Us", "provider": null, "genre": "Postapokalypse", "meta": "", "seasons": null}
+  "pluribus": {
+   "title": "Pluribus",
+   "provider": "at",
+   "genre": "Sci-Fi-Drama",
+   "meta": "Staffel 1 komplett",
+   "seasons": 1,
+   "why": "Neue Serie von Vince Gilligan, dem Schöpfer von „Breaking Bad“. Ein Virus verbindet fast alle Menschen zu einem Bewusstsein, nur wenige bleiben allein. Es war der erfolgreichste Serienstart auf Apple TV. Staffel 2 kommt laut aktuellen Berichten frühestens in der zweiten Hälfte 2027, du kannst also in Ruhe einsteigen.",
+   "fits": [
+    "The Last of Us",
+    "Designated Survivor"
+   ]
   },
-  "sources": [
-    {"title": "Serienjunkies: Streaming-Charts vom 18. Dezember 2026", "url": "https://www.serienjunkies.de/buzz/streaming-charts-ungeloester-mord-erschuettert-128619.html"},
-    {"title": "Serienjunkies: Streaming-Charts vom 13. November 2026 (Black Doves)", "url": "https://www.serienjunkies.de/buzz/verrat-mord-netflix-thron-black-128452.html"},
-    {"title": "Moviepilot: Serienstarts im Dezember 2026", "url": "https://www.moviepilot.de/news/serienstarts-im-dezember-2026-netflx-amazon-1164419"},
-    {"title": "Serienjunkies: Prime Video im Januar 2027", "url": "https://www.serienjunkies.de/buzz/prime-video-serien-filme-januar-128616.html"},
-    {"title": "Kinofans: Netflix im Januar 2027", "url": "https://kinofans.com/neu-auf-netflix-januar-2027-highlights/"},
-    {"title": "Borncity: Neuromancer startet am 22. Januar", "url": "https://borncity.com/news/neuromancer-serie-startet-22-januar-apple-tv-adaptiert-gibson-klassiker/"},
-    {"title": "Kinofans: Kritik zu Blade Runner 2099", "url": "https://kinofans.com/blade-runner-2099-serienkritik-prime-video-michelle-yeoh/"},
-    {"title": "Tom’s Guide zu Blade Runner 2099", "url": "https://www.tomsguide.com/entertainment/prime-video/blade-runner-2099-brings-one-of-my-favorite-sci-fi-universes-to-prime-video-so-why-am-i-feeling-frustrated"},
-    {"title": "tip Berlin: Silo, Staffel 3", "url": "https://www.tip-berlin.de/kultur/film/silo-staffel-3/"},
-    {"title": "Moviejones: Kritik zu Silo, Staffel 3", "url": "https://www.moviejones.de/kritiken/silo-staffel-3-kritik-8627.html"},
-    {"title": "Serienjunkies: Pluribus, Staffel 2", "url": "https://www.serienjunkies.de/news/serien/wann-kehrt-die-beliebteste-sci-fi-serie-der-letzten-jahre-zurueck-und-was-dauert-so-lang-94538258.html"},
-    {"title": "FILMSTARTS: Die Ringe der Macht, Staffel 3", "url": "https://www.filmstarts.de/nachrichten/1000231662.html"},
-    {"title": "kino.de: Ringe der Macht in den Amazon-Charts", "url": "https://www.kino.de/news/wird-dir-das-herz-aus-der-brust-reissen-kontroverses-fantasy-epos-kaempft-sich-erneut-an-die-spitze-der-amazon-charts--01M75CM9A1M710DTS1J2FEN4FF"},
-    {"title": "Serienjunkies: Strange New Worlds, Staffel 4", "url": "https://www.serienjunkies.de/news/strange-new-worlds-staffel-trailer-und-startdatum-94354288.html"}
+  "ringe-der-macht": {
+   "title": "Die Ringe der Macht",
+   "provider": "pv",
+   "genre": "Fantasy",
+   "meta": "Staffel 3, 8 Folgen, komplett abrufbar",
+   "seasons": 3,
+   "why": "In Staffel 3 tobt der Krieg zwischen Sauron und den Elben, während er den Einen Ring schmieden will. Seit 25. November sind alle acht Folgen da. Der Auftakt landete direkt an der Spitze der Prime-Charts, FILMSTARTS lobt die ersten vier Folgen. Unter Fans bleibt die Serie umstritten.",
+   "fits": [
+    "Herr der Ringe",
+    "The Witcher",
+    "Game of Thrones"
+   ]
+  },
+  "jonbenet": {
+   "title": "The Murder of JonBenét Ramsey",
+   "provider": "nf",
+   "genre": "True Crime",
+   "meta": "Miniserie, 8 Folgen",
+   "seasons": 1,
+   "why": "Behandelt den bis heute ungeklärten Mordfall von 1996.",
+   "fits": []
+  },
+  "maxton-hall": {
+   "title": "Maxton Hall, Die Welt zwischen uns",
+   "provider": "pv",
+   "genre": "Liebesdrama",
+   "meta": "Serienfinale (Staffel 3)",
+   "seasons": 3,
+   "why": "Liebesdrama, Platz 1 zum Serienfinale.",
+   "fits": []
+  },
+  "stick": {
+   "title": "Stick",
+   "provider": "at",
+   "genre": "Golf-Comedy",
+   "meta": "Staffel 2",
+   "seasons": 2,
+   "why": "Golf-Comedy, klettert einen Platz nach oben.",
+   "fits": []
+  },
+  "south-park": {
+   "title": "South Park",
+   "provider": "pp",
+   "genre": "Animierte Satire",
+   "meta": "läuft seit Jahren",
+   "seasons": null,
+   "why": "Animierte Satire, hält die Spitze.",
+   "fits": []
+  },
+  "black-doves": {
+   "title": "Black Doves",
+   "provider": "nf",
+   "genre": "Thriller",
+   "meta": "Netflix-Serie",
+   "seasons": null,
+   "why": "Stieg am 13. November direkt auf Platz 1 der Netflix-Charts ein. Ein Thriller um Verrat und Mord, der bei Netflix gut ankommt.",
+   "fits": []
+  },
+  "frisco-king": {
+   "title": "Frisco King",
+   "provider": "pp",
+   "genre": "Drama",
+   "meta": "Staffel 1, 8 Folgen",
+   "seasons": 1,
+   "why": "Neue Serie aus dem Taylor-Sheridan-Universum, bekannt von „Yellowstone“, „Landman“ und „Tulsa King“. Läuft bereits.",
+   "fits": []
+  },
+  "criminal": {
+   "title": "Criminal",
+   "provider": "pv",
+   "genre": "Genre laut Quelle offen",
+   "meta": "Teil 1 am 13.01., Teil 2 am 27.01.",
+   "seasons": 0,
+   "why": "Mit Charlie Hunnam und Emilia Clarke. Die Quelle nennt kein Genre, der Titel spricht für einen Krimi.",
+   "fits": []
+  },
+  "3-body-problem": {
+   "title": "3 Body Problem",
+   "provider": "nf",
+   "genre": "Sci-Fi",
+   "meta": "Staffel 2 startet am 14.01.",
+   "seasons": 1,
+   "why": "Sci-Fi nach den Romanen von Cixin Liu. Passt direkt zu The Expanse und Foundation.",
+   "fits": [
+    "The Expanse",
+    "Foundation"
+   ]
+  },
+  "blue-eye-samurai": {
+   "title": "Blue Eye Samurai",
+   "provider": "nf",
+   "genre": "Animation",
+   "meta": "Staffel 2 startet am 19.01.",
+   "seasons": 1,
+   "why": "Animierte Rachegeschichte im Japan der Edo-Zeit, Fortsetzung der ersten Staffel.",
+   "fits": []
+  },
+  "bloodaxe": {
+   "title": "Bloodaxe",
+   "provider": "pv",
+   "genre": "Wikinger-Saga",
+   "meta": "startet am 20.01.",
+   "seasons": 0,
+   "why": "Wikinger-Saga von Michael Hirst, dem Schöpfer von „Vikings“. Eine Option, wenn dir Game of Thrones gefallen hat.",
+   "fits": [
+    "Game of Thrones"
+   ]
+  },
+  "neuromancer": {
+   "title": "Neuromancer",
+   "provider": "at",
+   "genre": "Sci-Fi, Cyberpunk",
+   "meta": "10 Folgen, startet am 22.01.",
+   "seasons": 0,
+   "why": "Cyberpunk-Serie nach William Gibsons Romanklassiker mit Callum Turner. Die ersten zwei Folgen erscheinen gleichzeitig zum Start.",
+   "fits": [
+    "The Expanse",
+    "Foundation"
+   ]
+  },
+  "fallout": {
+   "title": "Fallout",
+   "provider": "pv",
+   "genre": "Postapokalypse",
+   "meta": "Adaption der Videospielreihe",
+   "seasons": null,
+   "why": "Postapokalyptische Adaption der Videospielreihe, hielt sich lange in den Top 3 der Charts.",
+   "fits": [
+    "The Last of Us"
+   ]
+  },
+  "reacher": {
+   "title": "Reacher",
+   "provider": "pv",
+   "genre": "Action-Thriller",
+   "meta": "Spin-off „Neagley“ lief im Herbst",
+   "seasons": null,
+   "why": "Action-Thriller um einen Ex-Militärpolizisten. Das Spin-off „Neagley“ lief im Herbst auf Platz 1.",
+   "fits": []
+  },
+  "for-all-mankind": {
+   "title": "For All Mankind",
+   "provider": "at",
+   "genre": "Sci-Fi-Drama",
+   "meta": "Alternativer Weltraumwettlauf",
+   "seasons": null,
+   "why": "Sci-Fi-Drama über einen alternativen Weltraumwettlauf, Staffel 5 dominierte in diesem Jahr die Charts.",
+   "fits": [
+    "The Expanse"
+   ]
+  },
+  "strange-new-worlds": {
+   "title": "Star Trek: Strange New Worlds",
+   "provider": "pp",
+   "genre": "Sci-Fi",
+   "meta": "Staffel 4 lief Juli bis September",
+   "seasons": 4,
+   "why": "Staffel 4 lief von Juli bis September, Staffel 5 soll 2027 kommen.",
+   "fits": [
+    "Foundation"
+   ]
+  },
+  "severance": {
+   "title": "Severance",
+   "provider": "at",
+   "genre": "Sci-Fi, Mystery-Thriller",
+   "meta": "2 Staffeln",
+   "seasons": 2,
+   "why": "Mystery-Thriller in einer Büro-Welt, in der Angestellte Arbeits- und Privatleben komplett trennen. Gilt als eine der besten Serien bei Apple und ist vom selben Schlag wie Silo.",
+   "fits": [
+    "The Expanse",
+    "Foundation"
+   ]
+  },
+  "dark": {
+   "title": "Dark",
+   "provider": "nf",
+   "genre": "Mystery, Sci-Fi, Thriller",
+   "meta": "3 Staffeln, deutsche Serie, abgeschlossen",
+   "seasons": 3,
+   "why": "Zeitreise-Thriller aus Deutschland mit dichter Handlung über mehrere Generationen. Bei Filmstarts liegt die Nutzerwertung bei 4,1 von 5.",
+   "fits": [
+    "The Expanse",
+    "Ozark"
+   ]
+  },
+  "slow-horses": {
+   "title": "Slow Horses",
+   "provider": "at",
+   "genre": "Spionage-Thriller",
+   "meta": "mehrere Staffeln",
+   "seasons": null,
+   "why": "Britische Agenten-Serie mit Gary Oldman, trocken, düster und spannend.",
+   "fits": [
+    "Designated Survivor",
+    "Peaky Blinders"
+   ]
+  },
+  "the-boys": {
+   "title": "The Boys",
+   "provider": "pv",
+   "genre": "Superhelden-Satire",
+   "meta": "läuft laut Quelle von 2019 bis 2026",
+   "seasons": null,
+   "why": "Brutale Serie, die Superhelden und ihre Vermarktung gnadenlos aufs Korn nimmt.",
+   "fits": [
+    "The Walking Dead"
+   ]
+  },
+  "the-peripheral": {
+   "title": "The Peripheral",
+   "provider": "pv",
+   "genre": "Sci-Fi-Thriller",
+   "meta": "1 Staffel, 8 Folgen",
+   "seasons": 1,
+   "why": "Sci-Fi-Thriller von den Machern von Westworld. Es gibt nur eine Staffel, die steht komplett bereit.",
+   "fits": [
+    "The Expanse"
+   ]
+  },
+  "mayor-of-kingstown": {
+   "title": "Mayor of Kingstown",
+   "provider": "pp",
+   "genre": "Krimi-Thriller",
+   "meta": "Staffel 5 startet am 15. Januar",
+   "seasons": null,
+   "why": "Düsteres Krimi-Drama aus dem Taylor-Sheridan-Umfeld. Passt zu Ozark und Peaky Blinders.",
+   "fits": [
+    "Ozark",
+    "Peaky Blinders"
+   ]
+  },
+  "mobland": {
+   "title": "MobLand",
+   "provider": "pp",
+   "genre": "Gangster-Drama",
+   "meta": "1 Staffel",
+   "seasons": 1,
+   "why": "Gangster-Drama von Guy Ritchie mit Michelle Pfeiffer und Kurt Russell.",
+   "fits": [
+    "Peaky Blinders",
+    "Ozark"
+   ]
+  },
+  "the-gentlemen": {
+   "title": "The Gentlemen",
+   "provider": "nf",
+   "genre": "Krimi, Gangster",
+   "meta": "seit 2024",
+   "seasons": null,
+   "why": "Gangsterserie von Guy Ritchie auf Netflix, vom Ton her nah an Peaky Blinders.",
+   "fits": [
+    "Peaky Blinders"
+   ]
+  },
+  "stranger-things": {
+   "title": "Stranger Things",
+   "provider": "nf",
+   "genre": "Mystery, Sci-Fi, Horror",
+   "meta": "5 Staffeln, komplett",
+   "seasons": 5,
+   "why": "Die letzten Folgen liefen im Dezember 2025, die Serie ist damit abgeschlossen.",
+   "fits": [
+    "The Walking Dead"
+   ]
+  },
+  "black-mirror": {
+   "title": "Black Mirror",
+   "provider": "nf",
+   "genre": "Sci-Fi-Anthologie",
+   "meta": "mehrere Staffeln",
+   "seasons": null,
+   "why": "Jede Folge erzählt eine eigene, abgeschlossene Geschichte, ideal für zwischendurch. Nutzerwertung bei Filmstarts: 4,1 von 5.",
+   "fits": []
+  },
+  "landman": {
+   "title": "Landman",
+   "provider": "pp",
+   "genre": "Drama, Thriller",
+   "meta": "2 Staffeln",
+   "seasons": 2,
+   "why": "Die Serie gehört zu den am häufigsten gestreamten Titeln bei Paramount+. Staffel 2 ist seit Ende Januar 2026 komplett online.",
+   "fits": [
+    "Ozark"
+   ]
+  },
+  "from": {
+   "title": "From",
+   "provider": "pp",
+   "genre": "Mystery, Horror",
+   "meta": "4 Staffeln",
+   "seasons": 4,
+   "why": "Mystery-Horror um eine Stadt, aus der keiner herauskommt. Für Fans von The Walking Dead und The Last of Us.",
+   "fits": [
+    "The Walking Dead",
+    "The Last of Us"
+   ]
+  },
+  "tulsa-king": {
+   "title": "Tulsa King",
+   "provider": "pp",
+   "genre": "Gangster-Drama",
+   "meta": "mehrere Staffeln",
+   "seasons": null,
+   "why": "Ein Mafioso kommt nach Jahren im Gefängnis nach Oklahoma und baut dort neu auf.",
+   "fits": [
+    "Peaky Blinders"
+   ]
+  },
+  "yellowjackets": {
+   "title": "Yellowjackets",
+   "provider": "pp",
+   "genre": "Mystery, Überlebensdrama",
+   "meta": "mehrere Staffeln",
+   "seasons": null,
+   "why": "Überlebensdrama mit Horror-Elementen, in zwei Zeitebenen erzählt.",
+   "fits": [
+    "The Walking Dead"
+   ]
+  },
+  "murderbot": {
+   "title": "Murderbot",
+   "provider": "at",
+   "genre": "Sci-Fi-Comedy, Thriller",
+   "meta": "neu bei Apple",
+   "seasons": null,
+   "why": "Sci-Fi-Serie mit trockenem Humor und einem Hauch Krimi, laut TVLine eine von Apples besten Sci-Fi-Serien.",
+   "fits": [
+    "The Expanse"
+   ]
+  },
+  "cassandra": {
+   "title": "Cassandra",
+   "provider": "nf",
+   "genre": "Sci-Fi-Thriller",
+   "meta": "deutsche Serie, 1 Staffel",
+   "seasons": 1,
+   "why": "Deutsche Sci-Fi-Serie, die im Februar 2025 die weltweiten Netflix-Charts anführte.",
+   "fits": []
+  },
+  "the-night-agent": {
+   "title": "The Night Agent",
+   "provider": "nf",
+   "genre": "Politthriller",
+   "meta": "mehrere Staffeln",
+   "seasons": null,
+   "why": "Schnell erzählter Thriller um eine Verschwörung im Weißen Haus, vom Tempo her nah an Designated Survivor.",
+   "fits": [
+    "Designated Survivor"
+   ]
+  },
+  "dept-q": {
+   "title": "Dept. Q",
+   "provider": "nf",
+   "genre": "Krimi",
+   "meta": "1 Staffel",
+   "seasons": 1,
+   "why": "Netflix-Adaption der Reihe um Carl Mørck mit Matthew Goode in der Hauptrolle.",
+   "fits": [
+    "Sherlock"
+   ]
+  },
+  "altered-carbon": {
+   "title": "Altered Carbon",
+   "provider": "nf",
+   "genre": "Sci-Fi, Krimi",
+   "meta": "2 Staffeln",
+   "seasons": 2,
+   "why": "Sci-Fi-Krimi in einer Zukunft, in der das Bewusstsein in neue Körper wandert.",
+   "fits": [
+    "The Expanse"
+   ]
+  },
+  "star-city": {
+   "title": "Star City",
+   "provider": "at",
+   "genre": "Sci-Fi",
+   "meta": "1 Staffel",
+   "seasons": 1,
+   "why": "Ableger von For All Mankind. Laut Rotten Tomatoes unter den bestbewerteten Sci-Fi-Serien 2026.",
+   "fits": [
+    "The Expanse"
+   ]
+  },
+  "cross": {
+   "title": "Cross",
+   "provider": "pv",
+   "genre": "Krimi-Thriller",
+   "meta": "Staffel 2 seit Februar 2026",
+   "seasons": 2,
+   "why": "Krimi-Thriller nach den Romanen von James Patterson um den Ermittler Alex Cross.",
+   "fits": [
+    "Sherlock"
+   ]
+  },
+  "the-agency": {
+   "title": "The Agency",
+   "provider": "pp",
+   "genre": "Spionage-Thriller",
+   "meta": "2024 bis 2026",
+   "seasons": null,
+   "why": "Agenten-Drama bei Paramount+, passt zu Slow Horses und Designated Survivor.",
+   "fits": [
+    "Designated Survivor"
+   ]
+  },
+  "presumed-innocent": {
+   "title": "Presumed Innocent",
+   "provider": "at",
+   "genre": "Gerichts-Thriller",
+   "meta": "Aus Mangel an Beweisen",
+   "seasons": null,
+   "why": "Gerichts-Thriller nach dem Roman von Scott Turow, adaptiert von David E. Kelley.",
+   "fits": [
+    "Ozark"
+   ]
+  },
+  "disclaimer": {
+   "title": "Disclaimer",
+   "provider": "at",
+   "genre": "Psycho-Thriller",
+   "meta": "Miniserie",
+   "seasons": 1,
+   "why": "Thriller von Alfonso Cuarón mit Cate Blanchett nach dem Roman von Renée Knight.",
+   "fits": []
+  }
+ },
+ "sections": {
+  "tipp": [
+   {
+    "id": "silo"
+   },
+   {
+    "id": "severance"
+   },
+   {
+    "id": "pluribus"
+   },
+   {
+    "id": "dark"
+   },
+   {
+    "id": "slow-horses"
+   },
+   {
+    "id": "blade-runner-2099"
+   },
+   {
+    "id": "3-body-problem"
+   },
+   {
+    "id": "the-peripheral"
+   },
+   {
+    "id": "mayor-of-kingstown"
+   },
+   {
+    "id": "the-boys"
+   },
+   {
+    "id": "mobland"
+   },
+   {
+    "id": "the-gentlemen"
+   },
+   {
+    "id": "ringe-der-macht"
+   },
+   {
+    "id": "from"
+   },
+   {
+    "id": "black-mirror"
+   },
+   {
+    "id": "star-city"
+   },
+   {
+    "id": "stranger-things"
+   },
+   {
+    "id": "landman"
+   },
+   {
+    "id": "the-night-agent"
+   },
+   {
+    "id": "altered-carbon"
+   },
+   {
+    "id": "murderbot"
+   },
+   {
+    "id": "tulsa-king"
+   },
+   {
+    "id": "cassandra"
+   },
+   {
+    "id": "cross"
+   },
+   {
+    "id": "the-agency"
+   },
+   {
+    "id": "dept-q"
+   },
+   {
+    "id": "yellowjackets"
+   },
+   {
+    "id": "presumed-innocent"
+   },
+   {
+    "id": "disclaimer"
+   }
+  ],
+  "woche": [
+   {
+    "id": "jonbenet",
+    "note": "True-Crime-Miniserie, Neueinstieg auf Platz 1 bei Netflix. Behandelt den bis heute ungeklärten Mordfall von 1996.",
+    "flag": "fit",
+    "flagText": "Passt zu Krimi"
+   },
+   {
+    "id": "maxton-hall",
+    "note": "Liebesdrama, Platz 1 bei Prime Video zum Serienfinale (Staffel 3).",
+    "flag": "no",
+    "flagText": "Eher nicht dein Genre"
+   },
+   {
+    "id": "stick",
+    "note": "Golf-Comedy, Staffel 2 klettert einen Platz nach oben.",
+    "flag": "no",
+    "flagText": "Eher nicht dein Genre"
+   },
+   {
+    "id": "south-park",
+    "note": "Animierte Satire, hält die Spitze bei Paramount+.",
+    "flag": "no",
+    "flagText": "Eher nicht dein Genre"
+   }
+  ],
+  "monat": [
+   {
+    "id": "ringe-der-macht",
+    "note": "Start am 11. November mit vier Folgen, Rückkehr an die Chartspitze bei Prime.",
+    "flag": "fit",
+    "flagText": "Passt zu Fantasy"
+   },
+   {
+    "id": "blade-runner-2099",
+    "note": "Seit 25. November komplett online und in den Streaming-Charts weit oben.",
+    "flag": "fit",
+    "flagText": "Passt zu Sci-Fi"
+   },
+   {
+    "id": "black-doves",
+    "note": "Stieg am 13. November direkt auf Platz 1 der Netflix-Charts ein.",
+    "flag": "fit",
+    "flagText": "Passt zu Thriller"
+   }
+  ],
+  "soon": [
+   {
+    "id": "frisco-king",
+    "day": "18",
+    "mon": "Dez"
+   },
+   {
+    "id": "criminal",
+    "day": "13",
+    "mon": "Jan"
+   },
+   {
+    "id": "3-body-problem",
+    "day": "14",
+    "mon": "Jan",
+    "hot": true
+   },
+   {
+    "id": "blue-eye-samurai",
+    "day": "19",
+    "mon": "Jan"
+   },
+   {
+    "id": "bloodaxe",
+    "day": "20",
+    "mon": "Jan"
+   },
+   {
+    "id": "neuromancer",
+    "day": "22",
+    "mon": "Jan",
+    "hot": true
+   }
+  ],
+  "ask": [
+   {
+    "id": "fallout"
+   },
+   {
+    "id": "reacher"
+   },
+   {
+    "id": "for-all-mankind"
+   },
+   {
+    "id": "strange-new-worlds"
+   }
   ]
+ },
+ "known": {
+  "game-of-thrones": {
+   "title": "Game of Thrones",
+   "provider": null,
+   "genre": "Fantasy",
+   "meta": "8 Staffeln, läuft in Deutschland bei HBO Max",
+   "seasons": 8
+  },
+  "house-of-the-dragon": {
+   "title": "House of the Dragon",
+   "provider": null,
+   "genre": "Fantasy",
+   "meta": "bei Sky und WOW",
+   "seasons": null
+  },
+  "designated-survivor": {
+   "title": "Designated Survivor",
+   "provider": null,
+   "genre": "Politthriller",
+   "meta": "",
+   "seasons": null
+  },
+  "the-walking-dead": {
+   "title": "The Walking Dead",
+   "provider": null,
+   "genre": "Horror, Postapokalypse",
+   "meta": "",
+   "seasons": null
+  },
+  "the-expanse": {
+   "title": "The Expanse",
+   "provider": "pv",
+   "genre": "Sci-Fi",
+   "meta": "",
+   "seasons": null
+  },
+  "the-witcher": {
+   "title": "The Witcher",
+   "provider": "nf",
+   "genre": "Fantasy",
+   "meta": "",
+   "seasons": null
+  },
+  "foundation": {
+   "title": "Foundation",
+   "provider": "at",
+   "genre": "Sci-Fi",
+   "meta": "",
+   "seasons": null
+  },
+  "peaky-blinders": {
+   "title": "Peaky Blinders",
+   "provider": "nf",
+   "genre": "Krimi",
+   "meta": "",
+   "seasons": null
+  },
+  "ozark": {
+   "title": "Ozark",
+   "provider": "nf",
+   "genre": "Krimi, Thriller",
+   "meta": "",
+   "seasons": null
+  },
+  "the-last-of-us": {
+   "title": "The Last of Us",
+   "provider": null,
+   "genre": "Postapokalypse",
+   "meta": "",
+   "seasons": null
+  }
+ },
+ "sources": [
+  {
+   "title": "Serienjunkies: Streaming-Charts vom 18. Dezember 2026",
+   "url": "https://www.serienjunkies.de/buzz/streaming-charts-ungeloester-mord-erschuettert-128619.html"
+  },
+  {
+   "title": "Serienjunkies: Streaming-Charts vom 13. November 2026 (Black Doves)",
+   "url": "https://www.serienjunkies.de/buzz/verrat-mord-netflix-thron-black-128452.html"
+  },
+  {
+   "title": "Moviepilot: Serienstarts im Dezember 2026",
+   "url": "https://www.moviepilot.de/news/serienstarts-im-dezember-2026-netflx-amazon-1164419"
+  },
+  {
+   "title": "Serienjunkies: Prime Video im Januar 2027",
+   "url": "https://www.serienjunkies.de/buzz/prime-video-serien-filme-januar-128616.html"
+  },
+  {
+   "title": "Kinofans: Netflix im Januar 2027",
+   "url": "https://kinofans.com/neu-auf-netflix-januar-2027-highlights/"
+  },
+  {
+   "title": "Borncity: Neuromancer startet am 22. Januar",
+   "url": "https://borncity.com/news/neuromancer-serie-startet-22-januar-apple-tv-adaptiert-gibson-klassiker/"
+  },
+  {
+   "title": "Kinofans: Kritik zu Blade Runner 2099",
+   "url": "https://kinofans.com/blade-runner-2099-serienkritik-prime-video-michelle-yeoh/"
+  },
+  {
+   "title": "Tom’s Guide zu Blade Runner 2099",
+   "url": "https://www.tomsguide.com/entertainment/prime-video/blade-runner-2099-brings-one-of-my-favorite-sci-fi-universes-to-prime-video-so-why-am-i-feeling-frustrated"
+  },
+  {
+   "title": "tip Berlin: Silo, Staffel 3",
+   "url": "https://www.tip-berlin.de/kultur/film/silo-staffel-3/"
+  },
+  {
+   "title": "Moviejones: Kritik zu Silo, Staffel 3",
+   "url": "https://www.moviejones.de/kritiken/silo-staffel-3-kritik-8627.html"
+  },
+  {
+   "title": "Serienjunkies: Pluribus, Staffel 2",
+   "url": "https://www.serienjunkies.de/news/serien/wann-kehrt-die-beliebteste-sci-fi-serie-der-letzten-jahre-zurueck-und-was-dauert-so-lang-94538258.html"
+  },
+  {
+   "title": "FILMSTARTS: Die Ringe der Macht, Staffel 3",
+   "url": "https://www.filmstarts.de/nachrichten/1000231662.html"
+  },
+  {
+   "title": "kino.de: Ringe der Macht in den Amazon-Charts",
+   "url": "https://www.kino.de/news/wird-dir-das-herz-aus-der-brust-reissen-kontroverses-fantasy-epos-kaempft-sich-erneut-an-die-spitze-der-amazon-charts--01M75CM9A1M710DTS1J2FEN4FF"
+  },
+  {
+   "title": "Serienjunkies: Strange New Worlds, Staffel 4",
+   "url": "https://www.serienjunkies.de/news/strange-new-worlds-staffel-trailer-und-startdatum-94354288.html"
+  },
+  {
+   "title": "GameStar: Netflix Sci-Fi-Serien",
+   "url": "https://www.gamestar.de/artikel/netflix-die-besten-science-fiction-serien,3429883.html"
+  },
+  {
+   "title": "Netzwelt: Beste Serien bei Prime Video",
+   "url": "https://www.netzwelt.de/amazon-prime-video/amazon-prime-video-besten-serien-streamingdienstes.html"
+  },
+  {
+   "title": "TVLine: Apple TV Sci-Fi Serien",
+   "url": "https://www.tvline.com/2244557/best-apple-tv-sci-fi-shows-ranked/"
+  },
+  {
+   "title": "Hifi.de: Beste Serien bei Paramount+",
+   "url": "https://hifi.de/feature/paramount-beste-serien-135998"
+  }
+ ]
 }

@@ -33,3 +33,7 @@ Beide JSON-Dateien müssen parsen (python3 -m json.tool). Dann git add, commit (
 
 ## Abschluss
 2 bis 3 Sätze auf Deutsch: die zwei besten Tipps der Woche mit Anbieter, ob es neue Staffeln seiner laufenden oder gesehenen Serien gibt, und der Link https://mbclaude.github.io/serien-tracker/. Wenn das Hochladen scheiterte, sage das deutlich.
+
+
+## Trefferquote (Pflicht)
+Pflege `data/match.json`: für jede Serie, die in shows.json (tipp/woche/soon), alltime.json oder als pick in bewerten.json vorkommt und nicht bewertet/gesperrt ist, ein Eintrag `{"s": Zahl 0-10 mit einer Nachkommastelle, "why": kurzer deutscher Satz}`. Der Satz nennt nur echte Bewertungen aus profile.json (z. B. "wie The Expanse (5★)"), keine erfundenen. Skala: Comic/Animation maximal 4, Serien ohne Vergleichbares um 6, starke Übereinstimmung mit mehreren 5★-Serien 8 bis 9. Bereits bewertete Serien kannst du entfernen.

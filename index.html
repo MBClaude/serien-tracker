@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 12 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 13 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -104,6 +104,8 @@ button,select,input{font:inherit;color:inherit}
 .meta{font-size:13px;color:var(--muted)}
 .card h3{font-size:28px}
 .card p{margin:0}
+.match{font-size:14px;margin:2px 0 6px;color:var(--muted)}
+.match b{color:var(--accent);font-size:16px}
 .card .note{font-size:15px}
 .fit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .chip{font-weight:500;color:var(--ink);padding:4px 8px;border-radius:4px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
@@ -182,7 +184,7 @@ details.more .cards{margin-top:12px}
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
   var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['unseen','Noch nicht gesehen'],['skip','Gesperrt: nie zeigen']];
   var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false,rowOpen:{}};
-  var DATA=null,ALL=null,BEW=null,db=null,uid=0;
+  var DATA=null,ALL=null,BEW=null,MATCH={},db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
 
   function el(tag,attrs){
@@ -370,6 +372,8 @@ details.more .cards{margin-top:12px}
     body.push(top);
     if(!show.compact)body.push(media(show));
     body.push(el('h3',{text:show.title}));
+    var mt=MATCH[show.id],mm0=mine(show.id);
+    if(mt&&!(mm0.status==='seen'||mm0.rating>0))body.push(el('div',{class:'match'},el('b',{text:String(mt.s).replace('.',',')+' / 10'}),el('span',{text:' Trefferquote: '+mt.why})));
     var text=item.note||(opt.long?show.why:'')||(opt.why?show.why:'');
     if(text)body.push(el('p',{class:'note',text:text}));
     if(opt.where)body.push(el('p',{class:'note',text:opt.where}));
@@ -423,11 +427,11 @@ details.more .cards{margin-top:12px}
       else if(S.prov==='all'&&visible(s))others.push(card(s,null,{why:true,where:'Läuft: '+s.where+'.',dim:true}));
     });
     var picks=[];
-    BEW.shows.forEach(function(s){
+    BEW.shows.slice().sort(function(a,b){return ((MATCH[b.id]||{}).s||0)-((MATCH[a.id]||{}).s||0)}).forEach(function(s){
       var m=mine(s.id);
       if(!s.pick||(m.status==='skip'&&!S.pinned[s.id]))return;
       if((m.status==='seen'||m.rating>0)&&!S.pinned[s.id])return;
-      picks.push(card(Object.assign({compact:true},s),null,{long:true}));
+      picks.push(card(s,null,{long:true}));
     });
     var psec=section('Passt zu dir, noch nicht gesehen','Nach deinen Bewertungen. Ob sie bei deinen Anbietern laufen, prüft der Wochenauftrag.',picks);
     if(psec)root.appendChild(psec);
@@ -548,8 +552,8 @@ details.more .cards{margin-top:12px}
   }
 
   function start(){
-    Promise.all([fetch('data/shows.json').then(function(r){return r.json()}),fetch('data/alltime.json').then(function(r){return r.json()}),fetch('data/bewerten.json').then(function(r){return r.json()}).catch(function(){return {shows:[]}})]).then(function(r){
-      DATA=r[0];ALL=r[1];BEW=r[2];
+    Promise.all([fetch('data/shows.json').then(function(r){return r.json()}),fetch('data/alltime.json').then(function(r){return r.json()}),fetch('data/bewerten.json').then(function(r){return r.json()}).catch(function(){return {shows:[]}}),fetch('data/match.json').then(function(r){return r.json()}).catch(function(){return {scores:{}}})]).then(function(r){
+      DATA=r[0];ALL=r[1];BEW=r[2];MATCH=(r[3]&&r[3].scores)||{};
       $('kicker').textContent=DATA.week+' · Stand '+DATA.updated+(DATA.label?' · '+DATA.label:'');
       var src=$('src');src.appendChild(el('h2',{text:'Quellen'}));
       var ul=el('ul');DATA.sources.forEach(function(s){ul.appendChild(el('li',{},el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer',text:s.title})))});

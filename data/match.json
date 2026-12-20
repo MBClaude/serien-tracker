@@ -1,0 +1,233 @@
+{
+ "note": "Geschätzte Trefferquote von 0 bis 10, abgeleitet aus deinen Bewertungen.",
+ "scores": {
+  "blade-runner-2099": {
+   "s": 7.4,
+   "why": "Dystopische Sci-Fi wie Silo und Westworld (je 4★)"
+  },
+  "pluribus": {
+   "s": 8.0,
+   "why": "Mystery-Sci-Fi mit Dauerspannung wie Lost (5★) und Silo (4★)"
+  },
+  "ringe-der-macht": {
+   "s": 7.6,
+   "why": "Große Fantasy-Welt wie Game of Thrones und The Witcher (je 5★)"
+  },
+  "3-body-problem": {
+   "s": 8.2,
+   "why": "Großes Sci-Fi-Rätsel wie The Expanse (5★) und Foundation (4★)"
+  },
+  "bloodaxe": {
+   "s": 7.3,
+   "why": "Wikinger wie Vikings (4★) mit der Härte von Game of Thrones (5★)"
+  },
+  "neuromancer": {
+   "s": 6.8,
+   "why": "Cyberpunk wie Westworld (4★), aber noch wenig bekannt"
+  },
+  "fallout": {
+   "s": 8.1,
+   "why": "Postapokalypse wie The Last of Us und The Walking Dead (je 5★)"
+  },
+  "reacher": {
+   "s": 7.0,
+   "why": "Action-Thriller wie 24 (4★), Jack Ryan bekam von dir nur 3★"
+  },
+  "for-all-mankind": {
+   "s": 8.0,
+   "why": "Sci-Fi-Drama über viele Jahre wie The Expanse (5★) und Foundation (4★)"
+  },
+  "strange-new-worlds": {
+   "s": 7.5,
+   "why": "Star Trek: Discovery hast du mit 5★ bewertet"
+  },
+  "severance": {
+   "s": 8.3,
+   "why": "Mystery mit Rätseln wie Lost (5★) und Silo (4★)"
+  },
+  "dark": {
+   "s": 8.8,
+   "why": "Verschachteltes Mystery wie Lost (5★), dazu Sci-Fi wie The Expanse (5★)"
+  },
+  "slow-horses": {
+   "s": 8.0,
+   "why": "Spionage wie Designated Survivor (5★) und 24 (4★), nur trockener"
+  },
+  "the-boys": {
+   "s": 4.5,
+   "why": "Superhelden-Comic, das ist nicht dein Ding"
+  },
+  "the-peripheral": {
+   "s": 7.4,
+   "why": "Sci-Fi-Thriller wie The Expanse (5★), aber weniger bekannt"
+  },
+  "mobland": {
+   "s": 8.6,
+   "why": "Gangster wie Peaky Blinders und Sons of Anarchy (je 5★)"
+  },
+  "the-gentlemen": {
+   "s": 7.6,
+   "why": "Gangster-Krimi im Stil von Peaky Blinders (5★)"
+  },
+  "stranger-things": {
+   "s": 7.0,
+   "why": "Mystery wie Lost (5★), aber mit Teenager-Ton"
+  },
+  "black-mirror": {
+   "s": 6.5,
+   "why": "Einzelne Geschichten statt Fortsetzung, du magst eher durchgehende Serien"
+  },
+  "landman": {
+   "s": 8.0,
+   "why": "Vom Yellowstone-Macher (5★), Mayor of Kingstown bekam 3★"
+  },
+  "from": {
+   "s": 8.0,
+   "why": "Mystery-Horror wie Lost und The Walking Dead (je 5★)"
+  },
+  "tulsa-king": {
+   "s": 7.2,
+   "why": "Gangster vom Yellowstone-Macher, Mayor of Kingstown bekam 3★"
+  },
+  "yellowjackets": {
+   "s": 7.5,
+   "why": "Überleben und Rätsel wie Lost (5★)"
+  },
+  "murderbot": {
+   "s": 6.6,
+   "why": "Sci-Fi mit Humor, weniger dein Ton als The Expanse (5★)"
+  },
+  "cassandra": {
+   "s": 6.5,
+   "why": "Sci-Fi-Thriller, wenig Vergleichbares in deiner Liste"
+  },
+  "the-night-agent": {
+   "s": 8.0,
+   "why": "Politthriller wie Designated Survivor (5★) und 24 (4★)"
+  },
+  "dept-q": {
+   "s": 7.5,
+   "why": "Ermittlerkrimi wie Sherlock und Luther (je 4★)"
+  },
+  "altered-carbon": {
+   "s": 7.4,
+   "why": "Sci-Fi-Krimi wie Westworld (4★) und The Expanse (5★)"
+  },
+  "star-city": {
+   "s": 7.0,
+   "why": "Sci-Fi-Drama, ähnlich wie For All Mankind"
+  },
+  "cross": {
+   "s": 7.6,
+   "why": "Krimi-Thriller wie Luther und Dexter (je 4★)"
+  },
+  "the-agency": {
+   "s": 7.2,
+   "why": "Spionage wie Designated Survivor (5★), eher ruhig"
+  },
+  "presumed-innocent": {
+   "s": 6.9,
+   "why": "Gerichts-Thriller, nur Ozark (4★) kommt nahe"
+  },
+  "disclaimer": {
+   "s": 6.6,
+   "why": "Psycho-Thriller, ruhiger als deine Favoriten"
+  },
+  "black-doves": {
+   "s": 7.0,
+   "why": "Thriller mit Action wie 24 (4★)"
+  },
+  "frisco-king": {
+   "s": 6.0,
+   "why": "Zu wenig Vergleichbares in deiner Liste"
+  },
+  "criminal": {
+   "s": 6.0,
+   "why": "Zu wenig Vergleichbares in deiner Liste"
+  },
+  "maxton-hall": {
+   "s": 3.0,
+   "why": "Liebesdrama, weit weg von deinen Favoriten"
+  },
+  "stick": {
+   "s": 4.5,
+   "why": "Golf-Comedy, kein Genre aus deiner Liste"
+  },
+  "south-park": {
+   "s": 3.5,
+   "why": "Animierte Satire, du magst keine Animation"
+  },
+  "jonbenet": {
+   "s": 4.5,
+   "why": "True Crime ohne Serienhandlung, wenig deine Linie"
+  },
+  "blue-eye-samurai": {
+   "s": 3.5,
+   "why": "Animation, das ist nicht dein Ding"
+  },
+  "the-wire": {
+   "s": 7.2,
+   "why": "Krimi-Epos wie Die Sopranos (4★), aber sehr langsam (Breaking Bad bekam 3★)"
+  },
+  "shogun": {
+   "s": 7.6,
+   "why": "Historisches Epos wie Game of Thrones (5★), Rome bekam 2★"
+  },
+  "fargo": {
+   "s": 6.8,
+   "why": "Krimi-Anthologie mit schwarzem Humor, Breaking Bad bekam 3★"
+  },
+  "mindhunter": {
+   "s": 7.8,
+   "why": "Ermittlerkrimi wie Hannibal, Luther und Dexter (je 4★)"
+  },
+  "battlestar-galactica": {
+   "s": 8.2,
+   "why": "Sci-Fi-Epos mit Serienhandlung wie The Expanse (5★)"
+  },
+  "fringe": {
+   "s": 8.0,
+   "why": "Mystery-Sci-Fi wie Lost (5★) mit Ermittlungen wie The X-Files (3★)"
+  },
+  "twin-peaks": {
+   "s": 6.0,
+   "why": "Sehr eigenwilliges Mystery, deine Lieblinge sind geradliniger"
+  },
+  "mr-robot": {
+   "s": 7.2,
+   "why": "Thriller mit Twists wie Prison Break (5★)"
+  },
+  "succession": {
+   "s": 7.0,
+   "why": "Machtspiele wie House of Cards (5★), aber ohne Action"
+  },
+  "the-last-kingdom": {
+   "s": 8.3,
+   "why": "Wikinger-Zeit wie Vikings (4★) mit der Wucht von Game of Thrones (5★)"
+  },
+  "boardwalk-empire": {
+   "s": 7.8,
+   "why": "Gangster wie Peaky Blinders (5★) und Die Sopranos (4★)"
+  },
+  "band-of-brothers": {
+   "s": 8.0,
+   "why": "Kriegsdrama auf dem Niveau von Das Boot (5★)"
+  },
+  "bosch": {
+   "s": 7.8,
+   "why": "Ermittlerkrimi wie Luther und The Blacklist (je 4★)"
+  },
+  "outlander": {
+   "s": 6.8,
+   "why": "Historie mit Fantasy, Rome bekam nur 2★"
+  },
+  "black-sails": {
+   "s": 7.6,
+   "why": "Abenteuer mit Härte wie Vikings (4★)"
+  },
+  "hijack": {
+   "s": 7.6,
+   "why": "Thriller in Echtzeit wie 24 (4★)"
+  }
+ }
+}

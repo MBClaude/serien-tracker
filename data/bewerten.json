@@ -574,6 +574,462 @@
    "genre": "Western, Drama",
    "seasons": 0,
    "meta": "2004"
+  },
+  {
+   "id": "the-americans",
+   "title": "The Americans",
+   "year": 2013,
+   "genre": "Spionage, Drama",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "ray-donovan",
+   "title": "Ray Donovan",
+   "year": 2013,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "sons-of-anarchy",
+   "title": "Sons of Anarchy",
+   "year": 2008,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2008"
+  },
+  {
+   "id": "the-shield",
+   "title": "The Shield",
+   "year": 2002,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2002"
+  },
+  {
+   "id": "justified",
+   "title": "Justified",
+   "year": 2010,
+   "genre": "Krimi, Western",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "narcos-mexico",
+   "title": "Narcos: Mexico",
+   "year": 2018,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "person-of-interest",
+   "title": "Person of Interest",
+   "year": 2011,
+   "genre": "Krimi, Sci-Fi",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "heroes",
+   "title": "Heroes",
+   "year": 2006,
+   "genre": "Sci-Fi, Drama",
+   "seasons": 0,
+   "meta": "2006"
+  },
+  {
+   "id": "falling-skies",
+   "title": "Falling Skies",
+   "year": 2011,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "jericho",
+   "title": "Jericho",
+   "year": 2006,
+   "genre": "Drama, Postapokalypse",
+   "seasons": 0,
+   "meta": "2006"
+  },
+  {
+   "id": "the-strain",
+   "title": "The Strain",
+   "year": 2014,
+   "genre": "Horror, Thriller",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "fear-the-walking-dead",
+   "title": "Fear the Walking Dead",
+   "year": 2015,
+   "genre": "Horror, Postapokalypse",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "z-nation",
+   "title": "Z Nation",
+   "year": 2014,
+   "genre": "Horror, Postapokalypse",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "grimm",
+   "title": "Grimm",
+   "year": 2011,
+   "genre": "Fantasy, Krimi",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "once-upon-a-time",
+   "title": "Once Upon a Time",
+   "year": 2011,
+   "genre": "Fantasy",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "merlin",
+   "title": "Merlin",
+   "year": 2008,
+   "genre": "Fantasy, Abenteuer",
+   "seasons": 0,
+   "meta": "2008"
+  },
+  {
+   "id": "dark-matter",
+   "title": "Dark Matter",
+   "year": 2015,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "continuum",
+   "title": "Continuum",
+   "year": 2012,
+   "genre": "Sci-Fi, Krimi",
+   "seasons": 0,
+   "meta": "2012"
+  },
+  {
+   "id": "travelers",
+   "title": "Travelers",
+   "year": 2016,
+   "genre": "Sci-Fi, Thriller",
+   "seasons": 0,
+   "meta": "2016"
+  },
+  {
+   "id": "12-monkeys",
+   "title": "12 Monkeys",
+   "year": 2015,
+   "genre": "Sci-Fi, Thriller",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "colony",
+   "title": "Colony",
+   "year": 2016,
+   "genre": "Sci-Fi, Drama",
+   "seasons": 0,
+   "meta": "2016"
+  },
+  {
+   "id": "banshee",
+   "title": "Banshee",
+   "year": 2013,
+   "genre": "Krimi, Action",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "strike-back",
+   "title": "Strike Back",
+   "year": 2010,
+   "genre": "Action, Thriller",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "the-blacklist",
+   "title": "The Blacklist",
+   "year": 2013,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "castle",
+   "title": "Castle",
+   "year": 2009,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2009"
+  },
+  {
+   "id": "the-mentalist",
+   "title": "The Mentalist",
+   "year": 2008,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2008"
+  },
+  {
+   "id": "bones",
+   "title": "Bones",
+   "year": 2005,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2005"
+  },
+  {
+   "id": "criminal-minds",
+   "title": "Criminal Minds",
+   "year": 2005,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2005"
+  },
+  {
+   "id": "navy-cis",
+   "title": "Navy CIS",
+   "year": 2003,
+   "genre": "Krimi, Action",
+   "seasons": 0,
+   "meta": "2003"
+  },
+  {
+   "id": "the-handmaid-s-tale",
+   "title": "The Handmaid's Tale",
+   "year": 2017,
+   "genre": "Dystopie, Drama",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "shadow-and-bone",
+   "title": "Shadow and Bone",
+   "year": 2021,
+   "genre": "Fantasy",
+   "seasons": 0,
+   "meta": "2021"
+  },
+  {
+   "id": "the-wheel-of-time",
+   "title": "The Wheel of Time",
+   "year": 2021,
+   "genre": "Fantasy",
+   "seasons": 0,
+   "meta": "2021"
+  },
+  {
+   "id": "carnival-row",
+   "title": "Carnival Row",
+   "year": 2019,
+   "genre": "Fantasy, Krimi",
+   "seasons": 0,
+   "meta": "2019"
+  },
+  {
+   "id": "his-dark-materials",
+   "title": "His Dark Materials",
+   "year": 2019,
+   "genre": "Fantasy",
+   "seasons": 0,
+   "meta": "2019"
+  },
+  {
+   "id": "good-omens",
+   "title": "Good Omens",
+   "year": 2019,
+   "genre": "Fantasy, Komödie",
+   "seasons": 0,
+   "meta": "2019"
+  },
+  {
+   "id": "penny-dreadful",
+   "title": "Penny Dreadful",
+   "year": 2014,
+   "genre": "Horror, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "american-gods",
+   "title": "American Gods",
+   "year": 2017,
+   "genre": "Fantasy, Drama",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "dune-prophecy",
+   "title": "Dune: Prophecy",
+   "year": 2024,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2024"
+  },
+  {
+   "id": "ahsoka",
+   "title": "Ahsoka",
+   "year": 2023,
+   "genre": "Sci-Fi, Abenteuer",
+   "seasons": 0,
+   "meta": "2023"
+  },
+  {
+   "id": "star-trek-discovery",
+   "title": "Star Trek: Discovery",
+   "year": 2017,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "star-trek-picard",
+   "title": "Star Trek: Picard",
+   "year": 2020,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2020"
+  },
+  {
+   "id": "the-orville",
+   "title": "The Orville",
+   "year": 2017,
+   "genre": "Sci-Fi, Comedy",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "alien-earth",
+   "title": "Alien: Earth",
+   "year": 2025,
+   "genre": "Sci-Fi, Horror",
+   "seasons": 0,
+   "meta": "2025"
+  },
+  {
+   "id": "raised-by-wolves",
+   "title": "Raised by Wolves",
+   "year": 2020,
+   "genre": "Sci-Fi, Drama",
+   "seasons": 0,
+   "meta": "2020"
+  },
+  {
+   "id": "vigil",
+   "title": "Vigil",
+   "year": 2021,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2021"
+  },
+  {
+   "id": "bodyguard",
+   "title": "Bodyguard",
+   "year": 2018,
+   "genre": "Thriller",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "happy-valley",
+   "title": "Happy Valley",
+   "year": 2014,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "gangs-of-london",
+   "title": "Gangs of London",
+   "year": 2020,
+   "genre": "Krimi, Action",
+   "seasons": 0,
+   "meta": "2020"
+  },
+  {
+   "id": "top-boy",
+   "title": "Top Boy",
+   "year": 2011,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "chuck",
+   "title": "Chuck",
+   "year": 2007,
+   "genre": "Action, Comedy",
+   "seasons": 0,
+   "meta": "2007"
+  },
+  {
+   "id": "hawaii-five-0",
+   "title": "Hawaii Five-0",
+   "year": 2010,
+   "genre": "Krimi, Action",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "lie-to-me",
+   "title": "Lie to Me",
+   "year": 2009,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2009"
+  },
+  {
+   "id": "rizzoli-isles",
+   "title": "Rizzoli & Isles",
+   "year": 2010,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "elementary",
+   "title": "Elementary",
+   "year": 2012,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2012"
+  },
+  {
+   "id": "monk",
+   "title": "Monk",
+   "year": 2002,
+   "genre": "Krimi, Comedy",
+   "seasons": 0,
+   "meta": "2002"
+  },
+  {
+   "id": "dr-house",
+   "title": "Dr. House",
+   "year": 2004,
+   "genre": "Drama, Krimi",
+   "seasons": 0,
+   "meta": "2004"
+  },
+  {
+   "id": "grey-s-anatomy",
+   "title": "Grey's Anatomy",
+   "year": 2005,
+   "genre": "Drama",
+   "seasons": 0,
+   "meta": "2005"
   }
  ]
 }

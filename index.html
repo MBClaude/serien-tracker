@@ -57,7 +57,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 10 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 11 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -136,6 +136,12 @@ button,select,input{font:inherit;color:inherit}
 .media img,.media iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
 .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,14,23,.72);color:#fff;font-size:26px;cursor:pointer;padding-left:5px}
 .play:hover{background:var(--accent);color:#1a0d09}
+.brow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px 10px}
+.bhead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:none;border:0;padding:10px 0;cursor:pointer;text-align:left}
+.bhead .rt{font-weight:600}
+.bhead .rm{font-size:13px;color:var(--muted)}
+.bimg{margin:0 0 8px}
+.bimg[hidden]{display:none}
 .rows{display:flex;flex-direction:column;gap:6px}
 details.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px}
 details.row.dim{opacity:.75}
@@ -173,7 +179,7 @@ details.more .cards{margin-top:12px}
 (function(){
   var TABS=['woche','klassiker','bewerten','meine'];
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
-  var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Gesperrt: nie zeigen']];
+  var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['unseen','Noch nicht gesehen'],['skip','Gesperrt: nie zeigen']];
   var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false,rowOpen:{}};
   var DATA=null,ALL=null,BEW=null,db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
@@ -442,19 +448,33 @@ details.more .cards{margin-top:12px}
     d.addEventListener('toggle',function(){S.rowOpen[show.id]=d.open});
     return d;
   }
+  function bRow(show){
+    var open=!!S.rowOpen[show.id];
+    var imgBox=el('div',{class:'bimg'});
+    var loaded=false;
+    function load(){if(loaded)return;loaded=true;imgBox.appendChild(media(show));if(!TM)imgBox.appendChild(el('p',{class:'meta',text:'Bilder brauchen den TMDB-Schlüssel.'}))}
+    var head=el('button',{class:'bhead',type:'button','aria-expanded':String(open)},el('span',{class:'rt',text:show.title}),el('span',{class:'rm',text:show.year+' · '+show.genre}));
+    imgBox.hidden=!open;if(open)load();
+    head.addEventListener('click',function(){
+      var o=imgBox.hidden;imgBox.hidden=!o;S.rowOpen[show.id]=o;head.setAttribute('aria-expanded',String(o));if(o)load();
+    });
+    var ctl=el('div',{class:'trow'},stars(show),
+      el('button',{class:'btn',type:'button',text:'Nicht gesehen',onclick:function(){save(show,{status:'unseen'})}}),
+      el('button',{class:'btn',type:'button','aria-label':'Sperren, nie wieder zeigen',text:'Sperren',onclick:function(){save(show,{status:'skip'})}}));
+    return el('div',{class:'brow'},head,imgBox,ctl);
+  }
   function viewBewerten(root){
-    root.appendChild(el('p',{class:'lead',text:BEW.note+' Sterne oder Status setzen reicht. Gesperrt heißt: nie wieder zeigen.'}));
+    root.appendChild(el('p',{class:'lead',text:BEW.note+' Tippe auf den Namen für ein Bild. Sterne heißen gesehen, "Nicht gesehen" nimmt die Serie aus der Liste, "Sperren" blendet sie für immer aus.'}));
     var all=BEW.shows.map(function(s){return Object.assign({compact:true},s)});
-    var done=all.filter(function(s){var m=mine(s.id);return m.status==='seen'||m.status==='skip'||m.rating>0}).length;
+    var done=all.filter(function(s){var m=mine(s.id);return m.status==='seen'||m.status==='skip'||m.status==='unseen'||m.rating>0}).length;
     var list=all.filter(function(s){var m=mine(s.id);
       if(S.pinned[s.id])return true;
-      if(m.status==='skip')return false;
-      if(m.status==='seen'||m.rating>0)return false;
+      if(m.status==='skip'||m.status==='unseen'||m.status==='seen'||m.rating>0)return false;
       return true});
     root.appendChild(el('p',{class:'lead',text:done+' von '+all.length+' erledigt, '+list.length+' offen.'}));
     if(!list.length){root.appendChild(el('div',{class:'empty',text:'Alles erledigt. Neue Serien kommen mit den Wochenausgaben dazu.'}));return}
-    var cards=el('div',{class:'cards',style:'margin-top:14px'});
-    list.forEach(function(s){cards.appendChild(card(s,null,{}))});
+    var cards=el('div',{class:'rows',style:'margin-top:14px'});
+    list.forEach(function(s){cards.appendChild(bRow(s))});
     root.appendChild(cards);
   }
   function viewMeine(root){
@@ -465,7 +485,7 @@ details.more .cards{margin-top:12px}
     Object.keys(S.mine).forEach(function(id){
       if(!map[id]){var m=S.mine[id];map[id]={id:id,title:m.title||id,provider:m.provider||null,genre:m.genre||'',meta:'Von dir hinzugefügt',seasons:null}}
     });
-    var all=Object.keys(map).map(function(k){return map[k]}).filter(function(s){return visible(s,true)});
+    var all=Object.keys(map).map(function(k){return map[k]}).filter(function(s){return visible(s,true)&&mine(s.id).status!=='unseen'});
     var blocked=all.filter(function(s){return mine(s.id).status==='skip'});
     var list=all.filter(function(s){return mine(s.id).status!=='skip'});
     var order={watching:0,want:1,'':2,seen:3,skip:4};

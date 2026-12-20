@@ -38,6 +38,7 @@ button,select,input{font:inherit;color:inherit}
 .sync.bad{color:var(--accent)}
 .btn{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:500;font-size:14px}
 .btn:hover{border-color:var(--muted)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#1a0d09;font-weight:600}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#1a0d09;font-weight:600}
 .tabs{display:flex;gap:6px;margin:18px 0 12px;overflow-x:auto}
 .tab{flex:1 0 auto;background:transparent;border:0;border-bottom:3px solid var(--line);padding:10px 14px;cursor:pointer;font:700 22px/1 var(--disp);color:var(--muted);white-space:nowrap}
@@ -57,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 11 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 12 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -459,8 +460,8 @@ details.more .cards{margin-top:12px}
       var o=imgBox.hidden;imgBox.hidden=!o;S.rowOpen[show.id]=o;head.setAttribute('aria-expanded',String(o));if(o)load();
     });
     var ctl=el('div',{class:'trow'},stars(show),
-      el('button',{class:'btn',type:'button',text:'Nicht gesehen',onclick:function(){save(show,{status:'unseen'})}}),
-      el('button',{class:'btn',type:'button','aria-label':'Sperren, nie wieder zeigen',text:'Sperren',onclick:function(){save(show,{status:'skip'})}}));
+      el('button',{class:'btn'+(mine(show.id).status==='unseen'?' on':''),type:'button','aria-pressed':String(mine(show.id).status==='unseen'),text:(mine(show.id).status==='unseen'?'✓ ':'')+'Nicht gesehen',onclick:function(){save(show,{status:'unseen'})}}),
+      el('button',{class:'btn'+(mine(show.id).status==='skip'?' on':''),type:'button','aria-pressed':String(mine(show.id).status==='skip'),'aria-label':'Sperren, nie wieder zeigen',text:(mine(show.id).status==='skip'?'✓ ':'')+'Sperren',onclick:function(){save(show,{status:'skip'})}}));
     return el('div',{class:'brow'},head,imgBox,ctl);
   }
   function viewBewerten(root){

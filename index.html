@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 17 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 18 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -465,6 +465,8 @@ details.more .cards{margin-top:12px}
           var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(k+1)+' Trailer deutsch');
           list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
             el('p',{class:'note',text:txt+' Du bist bei Staffel '+k+' von '+rel+'.'}),
+            el('div',{class:'trow'},el('button',{class:'btn main',type:'button',text:'✓ '+(one?'Staffel '+rel+' gesehen':'Alle gesehen'),onclick:function(){save({id:f.m.id,title:f.m.title},{seen:rel})}}),
+              (function(){var w=el('span',{class:'trow'});if(!one)for(var q=k+1;q<rel;q++)(function(sn){w.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':'false','aria-label':'Gesehen bis Staffel '+sn,text:'S'+sn,onclick:function(){save({id:f.m.id,title:f.m.title},{seen:sn})}}))})(q);return w})()),
             el('div',{class:'trow'},el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗'),el('button',{class:'btn',type:'button',text:'Nicht mehr melden',onclick:function(){save({id:f.m.id,title:f.m.title},{nofollow:1})}}))));
         });
         box.appendChild(el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:'Hier fehlen dir Staffeln'}),el('span',{text:'Weiterschauen oder neue Staffel'})),list));

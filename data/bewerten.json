@@ -1,0 +1,533 @@
+{
+ "note": "Bekannte Serien zum Bewerten. Ob sie bei deinen Anbietern laufen, ist hier nicht geprüft. Es geht nur darum, deinen Geschmack kennenzulernen.",
+ "shows": [
+  {
+   "id": "true-detective",
+   "title": "True Detective",
+   "year": 2014,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "fargo",
+   "title": "Fargo",
+   "year": 2014,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "mindhunter",
+   "title": "Mindhunter",
+   "year": 2017,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "narcos",
+   "title": "Narcos",
+   "year": 2015,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "haus-des-geldes",
+   "title": "Haus des Geldes",
+   "year": 2017,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "westworld",
+   "title": "Westworld",
+   "year": 2016,
+   "genre": "Sci-Fi, Thriller",
+   "seasons": 0,
+   "meta": "2016"
+  },
+  {
+   "id": "lost",
+   "title": "Lost",
+   "year": 2004,
+   "genre": "Mystery, Abenteuer",
+   "seasons": 0,
+   "meta": "2004"
+  },
+  {
+   "id": "battlestar-galactica",
+   "title": "Battlestar Galactica",
+   "year": 2004,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2004"
+  },
+  {
+   "id": "fringe",
+   "title": "Fringe",
+   "year": 2008,
+   "genre": "Sci-Fi, Krimi",
+   "seasons": 0,
+   "meta": "2008"
+  },
+  {
+   "id": "the-x-files",
+   "title": "The X-Files",
+   "year": 1993,
+   "genre": "Mystery, Sci-Fi",
+   "seasons": 0,
+   "meta": "1993"
+  },
+  {
+   "id": "twin-peaks",
+   "title": "Twin Peaks",
+   "year": 1990,
+   "genre": "Mystery, Krimi",
+   "seasons": 0,
+   "meta": "1990"
+  },
+  {
+   "id": "supernatural",
+   "title": "Supernatural",
+   "year": 2005,
+   "genre": "Fantasy, Horror",
+   "seasons": 0,
+   "meta": "2005"
+  },
+  {
+   "id": "the-100",
+   "title": "The 100",
+   "year": 2014,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "the-man-in-the-high-castle",
+   "title": "The Man in the High Castle",
+   "year": 2015,
+   "genre": "Sci-Fi, Alternativhistorie",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "the-leftovers",
+   "title": "The Leftovers",
+   "year": 2014,
+   "genre": "Mystery, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "mr-robot",
+   "title": "Mr. Robot",
+   "year": 2015,
+   "genre": "Thriller, Drama",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "hannibal",
+   "title": "Hannibal",
+   "year": 2013,
+   "genre": "Krimi, Horror",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "dexter",
+   "title": "Dexter",
+   "year": 2006,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2006"
+  },
+  {
+   "id": "prison-break",
+   "title": "Prison Break",
+   "year": 2005,
+   "genre": "Action, Thriller",
+   "seasons": 0,
+   "meta": "2005"
+  },
+  {
+   "id": "24",
+   "title": "24",
+   "year": 2001,
+   "genre": "Action, Thriller",
+   "seasons": 0,
+   "meta": "2001"
+  },
+  {
+   "id": "homeland",
+   "title": "Homeland",
+   "year": 2011,
+   "genre": "Thriller, Spionage",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "house-of-cards",
+   "title": "House of Cards",
+   "year": 2013,
+   "genre": "Politdrama",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "succession",
+   "title": "Succession",
+   "year": 2018,
+   "genre": "Drama",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "mad-men",
+   "title": "Mad Men",
+   "year": 2007,
+   "genre": "Drama",
+   "seasons": 0,
+   "meta": "2007"
+  },
+  {
+   "id": "vikings",
+   "title": "Vikings",
+   "year": 2013,
+   "genre": "Historie, Action",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "the-last-kingdom",
+   "title": "The Last Kingdom",
+   "year": 2015,
+   "genre": "Historie, Action",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "rome",
+   "title": "Rome",
+   "year": 2005,
+   "genre": "Historie, Drama",
+   "seasons": 0,
+   "meta": "2005"
+  },
+  {
+   "id": "boardwalk-empire",
+   "title": "Boardwalk Empire",
+   "year": 2010,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "band-of-brothers",
+   "title": "Band of Brothers",
+   "year": 2001,
+   "genre": "Kriegsdrama",
+   "seasons": 0,
+   "meta": "2001"
+  },
+  {
+   "id": "the-pacific",
+   "title": "The Pacific",
+   "year": 2010,
+   "genre": "Kriegsdrama",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "bosch",
+   "title": "Bosch",
+   "year": 2014,
+   "genre": "Krimi",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "line-of-duty",
+   "title": "Line of Duty",
+   "year": 2012,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2012"
+  },
+  {
+   "id": "broadchurch",
+   "title": "Broadchurch",
+   "year": 2013,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "luther",
+   "title": "Luther",
+   "year": 2010,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "outlander",
+   "title": "Outlander",
+   "year": 2014,
+   "genre": "Fantasy, Historie",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "black-sails",
+   "title": "Black Sails",
+   "year": 2014,
+   "genre": "Abenteuer, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "spartacus",
+   "title": "Spartacus",
+   "year": 2010,
+   "genre": "Historie, Action",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "jack-ryan",
+   "title": "Jack Ryan",
+   "year": 2018,
+   "genre": "Action, Thriller",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "yellowstone",
+   "title": "Yellowstone",
+   "year": 2018,
+   "genre": "Western, Drama",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "squid-game",
+   "title": "Squid Game",
+   "year": 2021,
+   "genre": "Thriller, Drama",
+   "seasons": 0,
+   "meta": "2021"
+  },
+  {
+   "id": "babylon-berlin",
+   "title": "Babylon Berlin",
+   "year": 2017,
+   "genre": "Krimi, Historie",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "das-boot",
+   "title": "Das Boot",
+   "year": 2018,
+   "genre": "Kriegsdrama",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "sh-gun",
+   "title": "Shōgun",
+   "year": 2024,
+   "genre": "Historie, Drama",
+   "seasons": 0,
+   "meta": "2024"
+  },
+  {
+   "id": "the-mandalorian",
+   "title": "The Mandalorian",
+   "year": 2019,
+   "genre": "Sci-Fi, Abenteuer",
+   "seasons": 0,
+   "meta": "2019"
+  },
+  {
+   "id": "andor",
+   "title": "Andor",
+   "year": 2022,
+   "genre": "Sci-Fi, Drama",
+   "seasons": 0,
+   "meta": "2022"
+  },
+  {
+   "id": "the-crown",
+   "title": "The Crown",
+   "year": 2016,
+   "genre": "Historiendrama",
+   "seasons": 0,
+   "meta": "2016"
+  },
+  {
+   "id": "taboo",
+   "title": "Taboo",
+   "year": 2017,
+   "genre": "Historie, Thriller",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "the-terminal-list",
+   "title": "The Terminal List",
+   "year": 2022,
+   "genre": "Action, Thriller",
+   "seasons": 0,
+   "meta": "2022"
+  },
+  {
+   "id": "ripley",
+   "title": "Ripley",
+   "year": 2024,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2024"
+  },
+  {
+   "id": "mare-of-easttown",
+   "title": "Mare of Easttown",
+   "year": 2021,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2021"
+  },
+  {
+   "id": "big-little-lies",
+   "title": "Big Little Lies",
+   "year": 2017,
+   "genre": "Drama, Krimi",
+   "seasons": 0,
+   "meta": "2017"
+  },
+  {
+   "id": "the-night-of",
+   "title": "The Night Of",
+   "year": 2016,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2016"
+  },
+  {
+   "id": "sharp-objects",
+   "title": "Sharp Objects",
+   "year": 2018,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2018"
+  },
+  {
+   "id": "gomorrah",
+   "title": "Gomorrah",
+   "year": 2014,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "das-damengambit",
+   "title": "Das Damengambit",
+   "year": 2020,
+   "genre": "Drama",
+   "seasons": 0,
+   "meta": "2020"
+  },
+  {
+   "id": "the-killing",
+   "title": "The Killing",
+   "year": 2011,
+   "genre": "Krimi, Drama",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "the-bridge",
+   "title": "The Bridge",
+   "year": 2011,
+   "genre": "Krimi, Thriller",
+   "seasons": 0,
+   "meta": "2011"
+  },
+  {
+   "id": "orphan-black",
+   "title": "Orphan Black",
+   "year": 2013,
+   "genre": "Sci-Fi, Thriller",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "humans",
+   "title": "Humans",
+   "year": 2015,
+   "genre": "Sci-Fi, Drama",
+   "seasons": 0,
+   "meta": "2015"
+  },
+  {
+   "id": "extant",
+   "title": "Extant",
+   "year": 2014,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2014"
+  },
+  {
+   "id": "defiance",
+   "title": "Defiance",
+   "year": 2013,
+   "genre": "Sci-Fi",
+   "seasons": 0,
+   "meta": "2013"
+  },
+  {
+   "id": "warrior",
+   "title": "Warrior",
+   "year": 2019,
+   "genre": "Action, Historie",
+   "seasons": 0,
+   "meta": "2019"
+  },
+  {
+   "id": "lioness",
+   "title": "Lioness",
+   "year": 2023,
+   "genre": "Thriller, Action",
+   "seasons": 0,
+   "meta": "2023"
+  },
+  {
+   "id": "hijack",
+   "title": "Hijack",
+   "year": 2023,
+   "genre": "Thriller",
+   "seasons": 0,
+   "meta": "2023"
+  },
+  {
+   "id": "treme",
+   "title": "Treme",
+   "year": 2010,
+   "genre": "Drama",
+   "seasons": 0,
+   "meta": "2010"
+  },
+  {
+   "id": "deadwood",
+   "title": "Deadwood",
+   "year": 2004,
+   "genre": "Western, Drama",
+   "seasons": 0,
+   "meta": "2004"
+  }
+ ]
+}

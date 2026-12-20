@@ -75,6 +75,7 @@ button,select,input{font:inherit;color:inherit}
 <nav class="tabs" role="tablist" aria-label="Bereiche">
   <button class="tab" role="tab" id="tab-woche" data-tab="woche">Diese Woche</button>
   <button class="tab" role="tab" id="tab-klassiker" data-tab="klassiker">Klassiker</button>
+  <button class="tab" role="tab" id="tab-bewerten" data-tab="bewerten">Bewerten</button>
   <button class="tab" role="tab" id="tab-meine" data-tab="meine">Meine Serien</button>
 </nav>
 <div class="filters" id="filters" role="group" aria-label="Anbieter"></div>
@@ -159,10 +160,11 @@ details.more .cards{margin-top:12px}
 
 <script>
 (function(){
+  var TABS=['woche','klassiker','bewerten','meine'];
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
   var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Gesperrt: nie zeigen']];
   var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false};
-  var DATA=null,ALL=null,db=null,uid=0;
+  var DATA=null,ALL=null,BEW=null,db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
 
   function el(tag,attrs){
@@ -332,12 +334,13 @@ details.more .cards{margin-top:12px}
     STATUS.forEach(function(o){var op=el('option',{value:o[0],text:o[1]});if((m.status||'')===o[0])op.selected=true;sel.appendChild(op)});
     sel.addEventListener('change',function(){save(show,{status:sel.value})});
     var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(show.title+' Trailer deutsch');
-    var links=TM?[]:[el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')];
+    var links=(TM&&!show.compact)?[]:[el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')];
     var rows=[el('div',{class:'trow'},sel,stars(show),links)];
     if(show.seasons!==0){rows.push(el('div',{class:'trow'},seasonsUI(show)));var pt=progressText(show);if(pt)rows.push(el('div',{class:'trow'},pt))}
     return el('div',{class:'track'},rows);
   }
   function badge(show){
+    if(show.compact)return el('span',{class:'badge none',text:'Zum Bewerten'});
     if(show.provider)return el('span',{class:'badge '+show.provider,text:PROV[show.provider]});
     return el('span',{class:'badge none',text:'Nicht in deinen Abos'});
   }
@@ -346,7 +349,7 @@ details.more .cards{margin-top:12px}
     var body=[];
     var top=el('div',{class:'card-top'},badge(show),el('span',{class:'meta',text:[show.genre,show.meta].filter(Boolean).join(' · ')}));
     body.push(top);
-    body.push(media(show));
+    if(!show.compact)body.push(media(show));
     body.push(el('h3',{text:show.title}));
     var text=item.note||(opt.long?show.why:'')||(opt.why?show.why:'');
     if(text)body.push(el('p',{class:'note',text:text}));
@@ -408,6 +411,21 @@ details.more .cards{margin-top:12px}
       root.appendChild(d);
     }
   }
+  function viewBewerten(root){
+    root.appendChild(el('p',{class:'lead',text:BEW.note+' Sterne oder Status setzen reicht. Gesperrt heißt: nie wieder zeigen.'}));
+    var all=BEW.shows.map(function(s){return Object.assign({compact:true},s)});
+    var done=all.filter(function(s){var m=mine(s.id);return m.status==='seen'||m.status==='skip'||m.rating>0}).length;
+    var list=all.filter(function(s){var m=mine(s.id);
+      if(S.pinned[s.id])return true;
+      if(m.status==='skip')return false;
+      if(m.status==='seen'||m.rating>0)return false;
+      return true});
+    root.appendChild(el('p',{class:'lead',text:done+' von '+all.length+' erledigt, '+list.length+' offen.'}));
+    if(!list.length){root.appendChild(el('div',{class:'empty',text:'Alles erledigt. Neue Serien kommen mit den Wochenausgaben dazu.'}));return}
+    var cards=el('div',{class:'cards',style:'margin-top:14px'});
+    list.forEach(function(s){cards.appendChild(card(s,null,{}))});
+    root.appendChild(cards);
+  }
   function viewMeine(root){
     var map={};
     Object.keys(DATA.known).forEach(function(id){map[id]=Object.assign({id:id},DATA.known[id])});
@@ -440,17 +458,18 @@ details.more .cards{margin-top:12px}
 
   function render(){
     if(!DATA||!ALL)return;
-    ['woche','klassiker','meine'].forEach(function(t){var b=$('tab-'+t);b.setAttribute('aria-selected',String(S.tab===t));b.tabIndex=S.tab===t?0:-1});
+    TABS.forEach(function(t){var b=$('tab-'+t);b.setAttribute('aria-selected',String(S.tab===t));b.tabIndex=S.tab===t?0:-1});
     var f=$('filters');f.textContent='';
     [['all','Alle']].concat(Object.keys(PROV).map(function(k){return [k,PROV[k]]})).forEach(function(p){
       f.appendChild(el('button',{class:'chipbtn',type:'button','aria-pressed':String(S.prov===p[0]),text:p[1],onclick:function(){S.prov=p[0];render()}}));
     });
-    $('hideRow').style.display=S.tab==='meine'?'none':'flex';
+    $('hideRow').style.display=(S.tab==='meine'||S.tab==='bewerten')?'none':'flex';
+    $('filters').style.display=S.tab==='bewerten'?'none':'';
     $('addForm').className='add'+(S.tab==='meine'?' on':'');
     var y=window.pageYOffset;
     var root=$('view');root.textContent='';
     uid=0;
-    if(S.tab==='woche')viewWoche(root);else if(S.tab==='klassiker')viewKlassiker(root);else viewMeine(root);
+    if(S.tab==='woche')viewWoche(root);else if(S.tab==='klassiker')viewKlassiker(root);else if(S.tab==='bewerten')viewBewerten(root);else viewMeine(root);
     window.scrollTo(0,y);
   }
 
@@ -465,20 +484,20 @@ details.more .cards{margin-top:12px}
     save({id:id,title:t,provider:p,genre:''},{status:mine(id).status||'seen',custom:true});
     $('addTitle').value='';
   });
-  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['woche','klassiker','meine'].indexOf(h)>-1&&h!==S.tab){S.tab=h;render()}});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(TABS.indexOf(h)>-1&&h!==S.tab){S.tab=h;render()}});
 
   function boot(d){
     d=d||{};
     var h=location.hash.slice(1);
-    S.tab=['woche','klassiker','meine'].indexOf(h)>-1?h:(d.tab||'woche');
+    S.tab=TABS.indexOf(h)>-1?h:(d.tab||'woche');
     S.prov=d.prov||'all';try{S.hide=localStorage.getItem('serien.hide')!=='0'}catch(e){S.hide=true}$('hideSeen').checked=S.hide;
     if(d.add)$('addTitle').value=d.add;
     start();
   }
 
   function start(){
-    Promise.all([fetch('data/shows.json').then(function(r){return r.json()}),fetch('data/alltime.json').then(function(r){return r.json()})]).then(function(r){
-      DATA=r[0];ALL=r[1];
+    Promise.all([fetch('data/shows.json').then(function(r){return r.json()}),fetch('data/alltime.json').then(function(r){return r.json()}),fetch('data/bewerten.json').then(function(r){return r.json()}).catch(function(){return {shows:[]}})]).then(function(r){
+      DATA=r[0];ALL=r[1];BEW=r[2];
       $('kicker').textContent=DATA.week+' · Stand '+DATA.updated+(DATA.label?' · '+DATA.label:'');
       var src=$('src');src.appendChild(el('h2',{text:'Quellen'}));
       var ul=el('ul');DATA.sources.forEach(function(s){ul.appendChild(el('li',{},el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer',text:s.title})))});

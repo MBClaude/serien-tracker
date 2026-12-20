@@ -26,6 +26,8 @@ Beliebteste Serien aller Zeiten laut IMDb Top 250 TV (z.B. de.wikipedia.org IMDb
 ## 5. data/bewerten.json erweitern (Reiter "Bewerten")
 Das ist Maiks Liste zum schnellen Bewerten, damit du seinen Geschmack kennenlernst. Ergänze pro Woche 10 bis 15 bekannte, beliebte Serien, die er wahrscheinlich schon gesehen hat (Sci-Fi, Fantasy, Krimi, Thriller, Drama, Historie, auch ältere und nicht bei seinen Abos; keine Animation/Comic). Eintrag: {id (kleinbuchstaben-mit-bindestrichen), title, year, genre, seasons: 0, meta: "<Jahr>"}. Keine Duplikate zu shows.json, alltime.json, bewerten.json, profile.json. Verfügbarkeit nicht prüfen. Ändere "note" nicht.
 
+Wichtig: Maik hat die bekannten Serien in bewerten.json bereits bewertet, die er gesehen hat. Alle dort nicht bewerteten Einträge hat er NICHT gesehen. Das sind Kandidaten für Tipps. Prüfe wöchentlich für 5 bis 8 davon, die zu seinen Bewertungen passen (viele 5-Sterne: Game of Thrones, Lost, Prison Break, House of Cards, Das Boot, Babylon Berlin, The Mandalorian, Yellowstone, The Expanse, Designated Survivor; wenig: The Man in the High Castle 2 Sterne, Squid Game 3), ob sie bei seinen vier Abos in Deutschland laufen. Wenn ja, nimm sie mit Anbieter in "tipp" in shows.json auf (und entferne bei Einträgen in bewerten.json das Feld pick, wenn du sie in shows.json übernommen hast). Einträge mit "pick": true sind schon als "Passt zu dir" markiert, aber ohne geprüften Anbieter.
+
 ## 6. Prüfen und hochladen
 Beide JSON-Dateien müssen parsen (python3 -m json.tool). Dann git add, commit ("Wochenausgabe KW xx"), git pull --rebase origin main, git push origin main. GitHub Pages baut danach selbst.
 

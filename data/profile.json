@@ -99,6 +99,118 @@
    "status": "skip",
    "seen": 0,
    "rating": 0
+  },
+  {
+   "id": "narcos",
+   "title": "Narcos",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "haus-des-geldes",
+   "title": "Haus des Geldes",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "westworld",
+   "title": "Westworld",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "lost",
+   "title": "Lost",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "the-100",
+   "title": "The 100",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "the-man-in-the-high-castle",
+   "title": "The Man in the High Castle",
+   "status": "seen",
+   "seen": 0,
+   "rating": 2
+  },
+  {
+   "id": "dexter",
+   "title": "Dexter",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "prison-break",
+   "title": "Prison Break",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "house-of-cards",
+   "title": "House of Cards",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "vikings",
+   "title": "Vikings",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "yellowstone",
+   "title": "Yellowstone",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "squid-game",
+   "title": "Squid Game",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3
+  },
+  {
+   "id": "babylon-berlin",
+   "title": "Babylon Berlin",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "das-boot",
+   "title": "Das Boot",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "the-mandalorian",
+   "title": "The Mandalorian",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "andor",
+   "title": "Andor",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
   }
  ]
 }

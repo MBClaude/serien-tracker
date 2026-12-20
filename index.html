@@ -134,6 +134,15 @@ button,select,input{font:inherit;color:inherit}
 .media img,.media iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
 .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,14,23,.72);color:#fff;font-size:26px;cursor:pointer;padding-left:5px}
 .play:hover{background:var(--accent);color:#1a0d09}
+.rows{display:flex;flex-direction:column;gap:6px}
+details.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+details.row.dim{opacity:.75}
+details.row summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:48px}
+details.row summary::-webkit-details-marker{display:none}
+details.row .rt{font-weight:600;min-width:0;overflow-wrap:anywhere}
+details.row .rstars{color:var(--star);letter-spacing:1px;white-space:nowrap;font-size:15px}
+details.row .rstars.muted{color:var(--muted);font-size:13px;letter-spacing:0}
+details.row .track{margin-top:0;padding-bottom:12px}
 .empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
 details.more{margin-top:22px}
 details.more summary{cursor:pointer;font:700 24px/1 var(--disp);padding:8px 0;border-bottom:2px solid var(--line)}
@@ -163,7 +172,7 @@ details.more .cards{margin-top:12px}
   var TABS=['woche','klassiker','bewerten','meine'];
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
   var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Gesperrt: nie zeigen']];
-  var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false};
+  var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false,rowOpen:{}};
   var DATA=null,ALL=null,BEW=null,db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
 
@@ -272,6 +281,7 @@ details.more .cards{margin-top:12px}
   }
   function media(show){
     var box=el('div',{class:'media',hidden:true});
+    var mm=mine(show.id);if(mm.status==='seen'||mm.rating>0)return box;
     info(show).then(function(o){
       if(!o||(!o.img&&!o.yt))return;
       box.hidden=false;
@@ -340,7 +350,7 @@ details.more .cards{margin-top:12px}
     return el('div',{class:'track'},rows);
   }
   function badge(show){
-    if(show.compact)return el('span',{class:'badge none',text:'Zum Bewerten'});
+    if(show.compact)return el('span',{class:'badge none',text:show.pick?'Verfügbarkeit ungeprüft':'Zum Bewerten'});
     if(show.provider)return el('span',{class:'badge '+show.provider,text:PROV[show.provider]});
     return el('span',{class:'badge none',text:'Nicht in deinen Abos'});
   }
@@ -403,6 +413,15 @@ details.more .cards{margin-top:12px}
       if(s.provider){if(visible(s))mineL.push(card(s,null,{why:true,where:'Läuft bei '+s.where+'.',dim:false}))}
       else if(S.prov==='all'&&visible(s))others.push(card(s,null,{why:true,where:'Läuft: '+s.where+'.',dim:true}));
     });
+    var picks=[];
+    BEW.shows.forEach(function(s){
+      var m=mine(s.id);
+      if(!s.pick||(m.status==='skip'&&!S.pinned[s.id]))return;
+      if((m.status==='seen'||m.rating>0)&&!S.pinned[s.id])return;
+      picks.push(card(Object.assign({compact:true},s),null,{long:true}));
+    });
+    var psec=section('Passt zu dir, noch nicht gesehen','Nach deinen Bewertungen. Ob sie bei deinen Anbietern laufen, prüft der Wochenauftrag.',picks);
+    if(psec)root.appendChild(psec);
     var sec=section('Beliebteste Serien aller Zeiten','Bei deinen Anbietern',mineL);
     if(sec)root.appendChild(sec);else root.appendChild(el('div',{class:'empty',text:'Bei diesem Anbieter ist noch keine Klassiker-Serie geprüft. Die Liste wächst mit jeder Wochenausgabe.'}));
     if(others.length){
@@ -410,6 +429,16 @@ details.more .cards{margin-top:12px}
       d.addEventListener('toggle',function(){S.moreOpen=d.open});
       root.appendChild(d);
     }
+  }
+  function rowCard(show,dim){
+    var m=mine(show.id),r=m.rating||0,lab='';
+    STATUS.forEach(function(o){if(o[0]===(m.status||''))lab=o[1]});
+    var right=r?el('span',{class:'rstars',text:'★'.repeat(r)+'☆'.repeat(5-r),'aria-label':r+' von 5 Sternen'}):el('span',{class:'rstars muted',text:lab});
+    var d=el('details',{class:'row'+(dim?' dim':''),open:!!S.rowOpen[show.id]},
+      el('summary',{},el('span',{class:'rt',text:show.title}),right),
+      tracker(show));
+    d.addEventListener('toggle',function(){S.rowOpen[show.id]=d.open});
+    return d;
   }
   function viewBewerten(root){
     root.appendChild(el('p',{class:'lead',text:BEW.note+' Sterne oder Status setzen reicht. Gesperrt heißt: nie wieder zeigen.'}));
@@ -446,11 +475,11 @@ details.more .cards{margin-top:12px}
     var rated=Object.keys(S.mine).filter(function(k){return S.mine[k].rating>0}).length;
     root.appendChild(el('p',{class:'lead',text:'Hier steht alles, was du abgehakt oder bewertet hast. Die Wochen-Tipps berücksichtigen es: Gesehenes kommt nicht wieder, gut bewertete Serien prägen die Auswahl. '+rated+(rated===1?' Serie ist':' Serien sind')+' bewertet.'}));
     if(!list.length&&!blocked.length){root.appendChild(el('div',{class:'empty',text:'Noch nichts in der Liste. Füge oben Serien hinzu, die du schon gesehen hast.'}));return}
-    var cards=el('div',{class:'cards',style:'margin-top:14px'});
-    list.forEach(function(s){cards.appendChild(card(s,null,{}))});
+    var cards=el('div',{class:'rows',style:'margin-top:14px'});
+    list.forEach(function(s){cards.appendChild(rowCard(s))});
     root.appendChild(cards);
     if(blocked.length){
-      var bd=el('details',{class:'more',open:S.blockOpen},el('summary',{text:'Gesperrt, wird nie angezeigt ('+blocked.length+')'}),el('div',{class:'cards'},blocked.map(function(s){return card(s,null,{dim:true})})));
+      var bd=el('details',{class:'more',open:S.blockOpen},el('summary',{text:'Gesperrt, wird nie angezeigt ('+blocked.length+')'}),el('div',{class:'rows'},blocked.map(function(s){return rowCard(s,true)})));
       bd.addEventListener('toggle',function(){S.blockOpen=bd.open});
       root.appendChild(bd);
     }

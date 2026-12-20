@@ -7,7 +7,9 @@
    "year": 2014,
    "genre": "Krimi, Thriller",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Düsteres Krimi-Drama, jede Staffel mit neuem Fall."
   },
   {
    "id": "fargo",
@@ -15,7 +17,9 @@
    "year": 2014,
    "genre": "Krimi, Drama",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Skurrile Krimi-Geschichten, jede Staffel in sich abgeschlossen."
   },
   {
    "id": "mindhunter",
@@ -23,7 +27,9 @@
    "year": 2017,
    "genre": "Krimi, Thriller",
    "seasons": 0,
-   "meta": "2017"
+   "meta": "2017",
+   "pick": true,
+   "why": "Krimi über FBI-Profiler, ruhig und spannend, nah an Dexter und Hannibal."
   },
   {
    "id": "narcos",
@@ -63,7 +69,9 @@
    "year": 2004,
    "genre": "Sci-Fi",
    "seasons": 0,
-   "meta": "2004"
+   "meta": "2004",
+   "pick": true,
+   "why": "Sci-Fi mit Krieg und Politik, passt zu The Expanse und Lost."
   },
   {
    "id": "fringe",
@@ -71,7 +79,9 @@
    "year": 2008,
    "genre": "Sci-Fi, Krimi",
    "seasons": 0,
-   "meta": "2008"
+   "meta": "2008",
+   "pick": true,
+   "why": "Sci-Fi-Krimi mit Mystery wie bei Lost und The X-Files."
   },
   {
    "id": "the-x-files",
@@ -79,7 +89,9 @@
    "year": 1993,
    "genre": "Mystery, Sci-Fi",
    "seasons": 0,
-   "meta": "1993"
+   "meta": "1993",
+   "pick": true,
+   "why": "Mystery-Klassiker, passt zu Lost und Fringe."
   },
   {
    "id": "twin-peaks",
@@ -87,7 +99,9 @@
    "year": 1990,
    "genre": "Mystery, Krimi",
    "seasons": 0,
-   "meta": "1990"
+   "meta": "1990",
+   "pick": true,
+   "why": "Mystery-Krimi mit Kult-Status, passt zu Lost."
   },
   {
    "id": "supernatural",
@@ -119,7 +133,9 @@
    "year": 2014,
    "genre": "Mystery, Drama",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Mystery-Drama von einem der Lost-Macher, falls dir Lost gefallen hat."
   },
   {
    "id": "mr-robot",
@@ -127,7 +143,9 @@
    "year": 2015,
    "genre": "Thriller, Drama",
    "seasons": 0,
-   "meta": "2015"
+   "meta": "2015",
+   "pick": true,
+   "why": "Hacker-Thriller mit Psychospielchen, passt zu Prison Break und Westworld."
   },
   {
    "id": "hannibal",
@@ -135,7 +153,9 @@
    "year": 2013,
    "genre": "Krimi, Horror",
    "seasons": 0,
-   "meta": "2013"
+   "meta": "2013",
+   "pick": true,
+   "why": "Krimi-Horror, passt zu Dexter."
   },
   {
    "id": "dexter",
@@ -159,7 +179,9 @@
    "year": 2001,
    "genre": "Action, Thriller",
    "seasons": 0,
-   "meta": "2001"
+   "meta": "2001",
+   "pick": true,
+   "why": "Echtzeit-Thriller, passt zu Prison Break und Designated Survivor."
   },
   {
    "id": "homeland",
@@ -167,7 +189,9 @@
    "year": 2011,
    "genre": "Thriller, Spionage",
    "seasons": 0,
-   "meta": "2011"
+   "meta": "2011",
+   "pick": true,
+   "why": "Spionage-Thriller, passt zu Prison Break und House of Cards."
   },
   {
    "id": "house-of-cards",
@@ -183,7 +207,9 @@
    "year": 2018,
    "genre": "Drama",
    "seasons": 0,
-   "meta": "2018"
+   "meta": "2018",
+   "pick": true,
+   "why": "Machtkampf in einer Medienfamilie, passt zu House of Cards."
   },
   {
    "id": "mad-men",
@@ -207,7 +233,9 @@
    "year": 2015,
    "genre": "Historie, Action",
    "seasons": 0,
-   "meta": "2015"
+   "meta": "2015",
+   "pick": true,
+   "why": "Wikinger und Angelsachsen, passt zu Vikings."
   },
   {
    "id": "rome",
@@ -215,7 +243,9 @@
    "year": 2005,
    "genre": "Historie, Drama",
    "seasons": 0,
-   "meta": "2005"
+   "meta": "2005",
+   "pick": true,
+   "why": "Historiendrama mit Intrigen und Macht, für Fans von Game of Thrones und Vikings."
   },
   {
    "id": "boardwalk-empire",
@@ -223,7 +253,9 @@
    "year": 2010,
    "genre": "Krimi, Drama",
    "seasons": 0,
-   "meta": "2010"
+   "meta": "2010",
+   "pick": true,
+   "why": "Gangster-Drama aus der Prohibition, passt zu Die Sopranos und Peaky Blinders."
   },
   {
    "id": "band-of-brothers",
@@ -231,7 +263,9 @@
    "year": 2001,
    "genre": "Kriegsdrama",
    "seasons": 0,
-   "meta": "2001"
+   "meta": "2001",
+   "pick": true,
+   "why": "Kriegsserie mit starkem Ensemble, passt zu Das Boot."
   },
   {
    "id": "the-pacific",
@@ -247,7 +281,9 @@
    "year": 2014,
    "genre": "Krimi",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Solider Krimi, passt zu Dexter und Sherlock."
   },
   {
    "id": "line-of-duty",
@@ -279,7 +315,9 @@
    "year": 2014,
    "genre": "Fantasy, Historie",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Fantasy-Historienserie mit Zeitreise, passt zu Game of Thrones."
   },
   {
    "id": "black-sails",
@@ -287,7 +325,9 @@
    "year": 2014,
    "genre": "Abenteuer, Drama",
    "seasons": 0,
-   "meta": "2014"
+   "meta": "2014",
+   "pick": true,
+   "why": "Piraten-Drama mit Intrigen, nah an Game of Thrones."
   },
   {
    "id": "spartacus",
@@ -295,7 +335,9 @@
    "year": 2010,
    "genre": "Historie, Action",
    "seasons": 0,
-   "meta": "2010"
+   "meta": "2010",
+   "pick": true,
+   "why": "Hart und blutig, für Fans von Vikings und Game of Thrones."
   },
   {
    "id": "jack-ryan",
@@ -303,7 +345,9 @@
    "year": 2018,
    "genre": "Action, Thriller",
    "seasons": 0,
-   "meta": "2018"
+   "meta": "2018",
+   "pick": true,
+   "why": "Agenten-Thriller bei Prime Video, passt zu Designated Survivor."
   },
   {
    "id": "yellowstone",
@@ -511,7 +555,9 @@
    "year": 2023,
    "genre": "Thriller",
    "seasons": 0,
-   "meta": "2023"
+   "meta": "2023",
+   "pick": true,
+   "why": "Thriller in Echtzeit, für Fans von 24 und Prison Break."
   },
   {
    "id": "treme",

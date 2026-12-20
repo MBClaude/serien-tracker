@@ -7,7 +7,7 @@
    "title": "Game of Thrones",
    "status": "seen",
    "seen": 8,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "house-of-the-dragon",
@@ -71,6 +71,27 @@
    "status": "seen",
    "seen": 0,
    "rating": 0
+  },
+  {
+   "id": "chernobyl",
+   "title": "Chernobyl",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5
+  },
+  {
+   "id": "die-sopranos",
+   "title": "Die Sopranos",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "sherlock",
+   "title": "Sherlock",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
   }
  ]
 }

@@ -14,63 +14,63 @@
    "title": "House of the Dragon",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 4
   },
   {
    "id": "designated-survivor",
    "title": "Designated Survivor",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "the-walking-dead",
    "title": "The Walking Dead",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "the-expanse",
    "title": "The Expanse",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "the-witcher",
    "title": "The Witcher",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "foundation",
    "title": "Foundation",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 4
   },
   {
    "id": "peaky-blinders",
    "title": "Peaky Blinders",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "ozark",
    "title": "Ozark",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 4
   },
   {
    "id": "the-last-of-us",
    "title": "The Last of Us",
    "status": "seen",
    "seen": 0,
-   "rating": 0
+   "rating": 5
   },
   {
    "id": "chernobyl",
@@ -92,6 +92,13 @@
    "status": "seen",
    "seen": 0,
    "rating": 4
+  },
+  {
+   "id": "arcane",
+   "title": "Arcane",
+   "status": "skip",
+   "seen": 0,
+   "rating": 0
   }
  ]
 }

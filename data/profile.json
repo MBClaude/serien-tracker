@@ -225,6 +225,870 @@
    "status": "seen",
    "seen": 0,
    "rating": 3
+  },
+  {
+   "id": "24",
+   "title": "24",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "true-detective",
+   "title": "True Detective",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "fargo",
+   "title": "Fargo",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "mindhunter",
+   "title": "Mindhunter",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "battlestar-galactica",
+   "title": "Battlestar Galactica",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "breaking-bad",
+   "title": "Breaking Bad",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-x-files",
+   "title": "The X-Files",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "twin-peaks",
+   "title": "Twin Peaks",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "supernatural",
+   "title": "Supernatural",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-leftovers",
+   "title": "The Leftovers",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "mr-robot",
+   "title": "Mr. Robot",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "hannibal",
+   "title": "Hannibal",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "homeland",
+   "title": "Homeland",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "succession",
+   "title": "Succession",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "mad-men",
+   "title": "Mad Men",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-last-kingdom",
+   "title": "The Last Kingdom",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "rome",
+   "title": "Rome",
+   "status": "seen",
+   "seen": 0,
+   "rating": 2,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "boardwalk-empire",
+   "title": "Boardwalk Empire",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "band-of-brothers",
+   "title": "Band of Brothers",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-pacific",
+   "title": "The Pacific",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "bosch",
+   "title": "Bosch",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "line-of-duty",
+   "title": "Line of Duty",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "broadchurch",
+   "title": "Broadchurch",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "luther",
+   "title": "Luther",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "outlander",
+   "title": "Outlander",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "black-sails",
+   "title": "Black Sails",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "spartacus",
+   "title": "Spartacus",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "jack-ryan",
+   "title": "Jack Ryan",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "sh-gun",
+   "title": "Shōgun",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-crown",
+   "title": "The Crown",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "taboo",
+   "title": "Taboo",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-terminal-list",
+   "title": "The Terminal List",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "ripley",
+   "title": "Ripley",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "mare-of-easttown",
+   "title": "Mare of Easttown",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "big-little-lies",
+   "title": "Big Little Lies",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-night-of",
+   "title": "The Night Of",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "sharp-objects",
+   "title": "Sharp Objects",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "gomorrah",
+   "title": "Gomorrah",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "das-damengambit",
+   "title": "Das Damengambit",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-killing",
+   "title": "The Killing",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-bridge",
+   "title": "The Bridge",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "orphan-black",
+   "title": "Orphan Black",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "humans",
+   "title": "Humans",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "extant",
+   "title": "Extant",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "defiance",
+   "title": "Defiance",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "warrior",
+   "title": "Warrior",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "lioness",
+   "title": "Lioness",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "hijack",
+   "title": "Hijack",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "treme",
+   "title": "Treme",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "deadwood",
+   "title": "Deadwood",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "fringe",
+   "title": "Fringe",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-americans",
+   "title": "The Americans",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "ray-donovan",
+   "title": "Ray Donovan",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "sons-of-anarchy",
+   "title": "Sons of Anarchy",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-shield",
+   "title": "The Shield",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "justified",
+   "title": "Justified",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "narcos-mexico",
+   "title": "Narcos: Mexico",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "person-of-interest",
+   "title": "Person of Interest",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "heroes",
+   "title": "Heroes",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "falling-skies",
+   "title": "Falling Skies",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "jericho",
+   "title": "Jericho",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-strain",
+   "title": "The Strain",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "fear-the-walking-dead",
+   "title": "Fear the Walking Dead",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "z-nation",
+   "title": "Z Nation",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "grimm",
+   "title": "Grimm",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "once-upon-a-time",
+   "title": "Once Upon a Time",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "merlin",
+   "title": "Merlin",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "dark-matter",
+   "title": "Dark Matter",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "continuum",
+   "title": "Continuum",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "travelers",
+   "title": "Travelers",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "12-monkeys",
+   "title": "12 Monkeys",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "colony",
+   "title": "Colony",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "banshee",
+   "title": "Banshee",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "strike-back",
+   "title": "Strike Back",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-blacklist",
+   "title": "The Blacklist",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "castle",
+   "title": "Castle",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-mentalist",
+   "title": "The Mentalist",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "bones",
+   "title": "Bones",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "criminal-minds",
+   "title": "Criminal Minds",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "navy-cis",
+   "title": "Navy CIS",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-handmaid-s-tale",
+   "title": "The Handmaid's Tale",
+   "status": "seen",
+   "seen": 0,
+   "rating": 2,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-wheel-of-time",
+   "title": "The Wheel of Time",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "carnival-row",
+   "title": "Carnival Row",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "shadow-and-bone",
+   "title": "Shadow and Bone",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "his-dark-materials",
+   "title": "His Dark Materials",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "good-omens",
+   "title": "Good Omens",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "penny-dreadful",
+   "title": "Penny Dreadful",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "american-gods",
+   "title": "American Gods",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "dune-prophecy",
+   "title": "Dune: Prophecy",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "ahsoka",
+   "title": "Ahsoka",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "star-trek-discovery",
+   "title": "Star Trek: Discovery",
+   "status": "seen",
+   "seen": 0,
+   "rating": 5,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "star-trek-picard",
+   "title": "Star Trek: Picard",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "the-orville",
+   "title": "The Orville",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "alien-earth",
+   "title": "Alien: Earth",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "raised-by-wolves",
+   "title": "Raised by Wolves",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "vigil",
+   "title": "Vigil",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "bodyguard",
+   "title": "Bodyguard",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "happy-valley",
+   "title": "Happy Valley",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "gangs-of-london",
+   "title": "Gangs of London",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "top-boy",
+   "title": "Top Boy",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "chuck",
+   "title": "Chuck",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "hawaii-five-0",
+   "title": "Hawaii Five-0",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "lie-to-me",
+   "title": "Lie to Me",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "rizzoli-isles",
+   "title": "Rizzoli & Isles",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "elementary",
+   "title": "Elementary",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "monk",
+   "title": "Monk",
+   "status": "unseen",
+   "seen": 0,
+   "rating": 0,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "dr-house",
+   "title": "Dr. House",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4,
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "grey-s-anatomy",
+   "title": "Grey's Anatomy",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3,
+   "updated": "2026-12-20"
   }
  ]
 }

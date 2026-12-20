@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 13 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 14 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -104,6 +104,7 @@ button,select,input{font:inherit;color:inherit}
 .meta{font-size:13px;color:var(--muted)}
 .card h3{font-size:28px}
 .card p{margin:0}
+.facts{display:block;margin:4px 0 2px;font-weight:500}
 .match{font-size:14px;margin:2px 0 6px;color:var(--muted)}
 .match b{color:var(--accent);font-size:16px}
 .card .note{font-size:15px}
@@ -277,14 +278,23 @@ details.more .cards{margin-top:12px}
   function pick(l){return l.filter(function(x){return x.site==='YouTube'&&x.type==='Trailer'})[0]||l.filter(function(x){return x.site==='YouTube'&&x.type==='Teaser'})[0]}
   function info(show){
     if(!TM)return Promise.resolve(null);
-    if(cache[show.id])return Promise.resolve(cache[show.id]);
+    if(cache[show.id]&&cache[show.id].st!==undefined)return Promise.resolve(cache[show.id]);
     return tmGet('/search/tv','query='+encodeURIComponent(show.title)+'&language=de-DE').then(function(r){
       var hit=(r.results||[])[0];if(!hit)return null;
+      var det=tmGet('/tv/'+hit.id,'language=de-DE').then(function(d){
+        var today=new Date().toISOString().slice(0,10),ss=(d.seasons||[]).filter(function(x){return x.season_number>0});
+        var rel=ss.filter(function(x){return x.air_date&&x.air_date<=today}).length;
+        var st=/Ended|Canceled/.test(d.status||'')?'end':/Returning|Production|Planned|Pilot/.test(d.status||'')?'run':'';
+        return {y:(d.first_air_date||'').slice(0,4),rel:rel,tot:ss.length,st:st||'?'};
+      }).catch(function(){return {y:'',rel:0,tot:0,st:'?'}});
       return tmGet('/tv/'+hit.id+'/videos','language=de-DE').then(function(v){
         var t=pick(v.results||[]);if(t)return t;
         return tmGet('/tv/'+hit.id+'/videos','language=en-US').then(function(v2){return pick(v2.results||[])});
       }).then(function(t){
-        var o={img:hit.backdrop_path||hit.poster_path||'',yt:t?t.key:''};
+        return det.then(function(dd){return {t:t,dd:dd}});
+      }).then(function(x){
+        var t=x.t,dd=x.dd;
+        var o={img:hit.backdrop_path||hit.poster_path||'',yt:t?t.key:'',y:dd.y,rel:dd.rel,tot:dd.tot,st:dd.st};
         cache[show.id]=o;try{localStorage.setItem('serien.tmdb',JSON.stringify(cache))}catch(e){}
         return o;
       });
@@ -360,6 +370,22 @@ details.more .cards{margin-top:12px}
     if(show.seasons!==0){rows.push(el('div',{class:'trow'},seasonsUI(show)));var pt=progressText(show);if(pt)rows.push(el('div',{class:'trow'},pt))}
     return el('div',{class:'track'},rows);
   }
+  function factsText(show,o){
+    var y=(o&&o.y)||show.year||(show.years||'').slice(0,4)||'';
+    var out=[];if(y)out.push(y);
+    if(o&&o.tot){
+      var n=o.rel;
+      if(o.st==='end')out.push(o.tot+' von '+o.tot+' Staffel'+(o.tot>1?'n':'')+' · beendet');
+      else if(o.st==='run'){out.push(n+' Staffel'+(n!==1?'n':'')+' erschienen · läuft weiter'+(o.tot>n?' ('+(o.tot-n)+' angekündigt)':''))}
+      else out.push(n+' von '+o.tot+' Staffeln erschienen');
+    }
+    return out.join(' · ');
+  }
+  function facts(show){
+    var s=el('span',{class:'meta facts',text:factsText(show,null)});
+    info(show).then(function(o){if(o)s.textContent=factsText(show,o)});
+    return s;
+  }
   function badge(show){
     if(show.compact)return el('span',{class:'badge none',text:show.pick?'Verfügbarkeit ungeprüft':'Zum Bewerten'});
     if(show.provider)return el('span',{class:'badge '+show.provider,text:PROV[show.provider]});
@@ -370,6 +396,7 @@ details.more .cards{margin-top:12px}
     var body=[];
     var top=el('div',{class:'card-top'},badge(show),el('span',{class:'meta',text:[show.genre,show.meta].filter(Boolean).join(' · ')}));
     body.push(top);
+    var fc=facts(show);if(fc.textContent||TM)body.push(fc);
     if(!show.compact)body.push(media(show));
     body.push(el('h3',{text:show.title}));
     var mt=MATCH[show.id],mm0=mine(show.id);

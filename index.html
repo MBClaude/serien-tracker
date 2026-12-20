@@ -160,8 +160,8 @@ details.more .cards{margin-top:12px}
 <script>
 (function(){
   var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
-  var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Nicht mein Ding']];
-  var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false};
+  var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Gesperrt: nie zeigen']];
+  var S={tab:'woche',prov:'all',hide:true,mine:{},loaded:false,pinned:{},moreOpen:false,blockOpen:false};
   var DATA=null,ALL=null,db=null,uid=0;
   var $=function(id){return document.getElementById(id)};
 
@@ -366,8 +366,10 @@ details.more .cards{margin-top:12px}
     return el('article',{class:'card'+(opt.dim?' dim':'')},body);
   }
 
-  function visible(show){
+  function visible(show,inMine){
     if(S.prov!=='all'&&show.provider!==S.prov)return false;
+    if(inMine)return true;
+    if(mine(show.id).status==='skip'&&!S.pinned[show.id])return false;
     if(S.hide&&mine(show.id).status==='seen'&&!S.pinned[show.id])return false;
     return true;
   }
@@ -414,7 +416,9 @@ details.more .cards{margin-top:12px}
     Object.keys(S.mine).forEach(function(id){
       if(!map[id]){var m=S.mine[id];map[id]={id:id,title:m.title||id,provider:m.provider||null,genre:m.genre||'',meta:'Von dir hinzugefügt',seasons:null}}
     });
-    var list=Object.keys(map).map(function(k){return map[k]}).filter(visible);
+    var all=Object.keys(map).map(function(k){return map[k]}).filter(function(s){return visible(s,true)});
+    var blocked=all.filter(function(s){return mine(s.id).status==='skip'});
+    var list=all.filter(function(s){return mine(s.id).status!=='skip'});
     var order={watching:0,want:1,'':2,seen:3,skip:4};
     list.sort(function(a,b){
       var sa=order[mine(a.id).status||''],sb=order[mine(b.id).status||''];
@@ -423,10 +427,15 @@ details.more .cards{margin-top:12px}
     });
     var rated=Object.keys(S.mine).filter(function(k){return S.mine[k].rating>0}).length;
     root.appendChild(el('p',{class:'lead',text:'Hier steht alles, was du abgehakt oder bewertet hast. Die Wochen-Tipps berücksichtigen es: Gesehenes kommt nicht wieder, gut bewertete Serien prägen die Auswahl. '+rated+(rated===1?' Serie ist':' Serien sind')+' bewertet.'}));
-    if(!list.length){root.appendChild(el('div',{class:'empty',text:'Noch nichts in der Liste. Füge oben Serien hinzu, die du schon gesehen hast.'}));return}
+    if(!list.length&&!blocked.length){root.appendChild(el('div',{class:'empty',text:'Noch nichts in der Liste. Füge oben Serien hinzu, die du schon gesehen hast.'}));return}
     var cards=el('div',{class:'cards',style:'margin-top:14px'});
     list.forEach(function(s){cards.appendChild(card(s,null,{}))});
     root.appendChild(cards);
+    if(blocked.length){
+      var bd=el('details',{class:'more',open:S.blockOpen},el('summary',{text:'Gesperrt, wird nie angezeigt ('+blocked.length+')'}),el('div',{class:'cards'},blocked.map(function(s){return card(s,null,{dim:true})})));
+      bd.addEventListener('toggle',function(){S.blockOpen=bd.open});
+      root.appendChild(bd);
+    }
   }
 
   function render(){

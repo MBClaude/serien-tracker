@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 18 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 19 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -104,6 +104,10 @@ button,select,input{font:inherit;color:inherit}
 .meta{font-size:13px;color:var(--muted)}
 .card h3{font-size:28px}
 .card p{margin:0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;margin-top:10px}
+.acts.sub{gap:16px;margin-top:8px}
+.btn.small{padding:6px 10px;font-size:13px}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
 .facts{display:block;margin:4px 0 2px;font-weight:500}
 .match{font-size:14px;margin:2px 0 6px;color:var(--muted)}
 .match b{color:var(--accent);font-size:16px}
@@ -404,7 +408,7 @@ details.more .cards{margin-top:12px}
   function card(show,item,opt){
     item=item||{};opt=opt||{};
     var body=[];
-    var top=el('div',{class:'card-top'},badge(show),el('span',{class:'meta',text:[show.genre,show.meta].filter(Boolean).join(' · ')}));
+    var top=el('div',{class:'card-top'},badge(show),el('span',{class:'meta',text:[show.genre].concat(String(show.meta||'').split(' · ').filter(function(x){return !(TM&&/^\d+ Staffeln?$/.test(x))})).filter(Boolean).join(' · ')}));
     body.push(top);
     var fc=facts(show);if(fc.textContent||TM)body.push(fc);
     if(!show.compact)body.push(media(show));
@@ -465,17 +469,18 @@ details.more .cards{margin-top:12px}
           var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(k+1)+' Trailer deutsch');
           list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
             el('p',{class:'note',text:txt+' Du bist bei Staffel '+k+' von '+rel+'.'}),
-            el('div',{class:'trow'},el('button',{class:'btn main',type:'button',text:'✓ '+(one?'Staffel '+rel+' gesehen':'Alle gesehen'),onclick:function(){save({id:f.m.id,title:f.m.title},{seen:rel})}}),
-              (function(){var w=el('span',{class:'trow'});if(!one)for(var q=k+1;q<rel;q++)(function(sn){w.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':'false','aria-label':'Gesehen bis Staffel '+sn,text:'S'+sn,onclick:function(){save({id:f.m.id,title:f.m.title},{seen:sn})}}))})(q);return w})()),
-            el('div',{class:'trow'},el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗'),el('button',{class:'btn',type:'button',text:'Nicht mehr melden',onclick:function(){save({id:f.m.id,title:f.m.title},{nofollow:1})}}))));
+            el('div',{class:'acts'},el('button',{class:'btn main',type:'button',text:'✓ '+(one?'Staffel '+rel+' gesehen':'Alle gesehen'),onclick:function(){save({id:f.m.id,title:f.m.title},{seen:rel})}}),
+              (function(){var w=document.createDocumentFragment();if(!one)for(var q=k+1;q<rel;q++)(function(sn){w.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':'false','aria-label':'Gesehen bis Staffel '+sn,text:'S'+sn,onclick:function(){save({id:f.m.id,title:f.m.title},{seen:sn})}}))})(q);return w})()),
+            el('div',{class:'acts sub'},el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗'),el('button',{class:'lnk',type:'button',text:'Nicht mehr melden',onclick:function(){save({id:f.m.id,title:f.m.title},{nofollow:1})}}))));
         });
         box.appendChild(el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:'Hier fehlen dir Staffeln'}),el('span',{text:'Weiterschauen oder neue Staffel'})),list));
       }
       if(waiting.length){
-        var wl=el('div',{class:'trow',style:'margin-top:12px'},el('span',{class:'meta',text:'Du wartest auf:'}));
-        waiting.forEach(function(w){wl.appendChild(el('button',{class:'btn',type:'button','aria-label':w.title+' nicht mehr melden',title:'Antippen: nicht mehr melden',text:w.title+' ('+((w.seen||0)+1)+') ✕',onclick:function(){save({id:w.id,title:w.title},{nofollow:1})}}))});
-        box.appendChild(wl);
-        box.appendChild(el('p',{class:'meta',text:'Antippen, wenn dich neue Staffeln einer Serie nicht interessieren.'}));
+        var wd=el('details',{class:'more'},el('summary',{text:'Du wartest auf neue Staffeln ('+waiting.length+')'}));
+        wd.appendChild(el('p',{class:'meta',text:'Tippe auf ✕, wenn dich neue Staffeln einer Serie nicht interessieren.'}));
+        var wl=el('div',{class:'acts'});
+        waiting.forEach(function(w){wl.appendChild(el('button',{class:'btn small',type:'button','aria-label':w.title+' nicht mehr melden',text:w.title+' ✕',onclick:function(){save({id:w.id,title:w.title},{nofollow:1})}}))});
+        wd.appendChild(wl);box.appendChild(wd);
       }
       if(catchup.length){
         var d=el('details',{class:'more',open:S.catchOpen!==false},el('summary',{text:'Wie weit bist du? ('+catchup.length+' Serien)'}));

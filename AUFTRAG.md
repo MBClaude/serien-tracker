@@ -39,3 +39,5 @@ Beide JSON-Dateien müssen parsen (python3 -m json.tool). Dann git add, commit (
 Pflege `data/match.json`: für jede Serie, die in shows.json (tipp/woche/soon), alltime.json oder als pick in bewerten.json vorkommt und nicht bewertet/gesperrt ist, ein Eintrag `{"s": Zahl 0-10 mit einer Nachkommastelle, "why": kurzer deutscher Satz}`. Der Satz nennt nur echte Bewertungen aus profile.json (z. B. "wie The Expanse (5★)"), keine erfundenen. Skala: Comic/Animation maximal 4, Serien ohne Vergleichbares um 6, starke Übereinstimmung mit mehreren 5★-Serien 8 bis 9. Bereits bewertete Serien kannst du entfernen.
 
 Hinweis: Einträge in profile.json mit `nofollow: 1` sollen keine Meldungen zu neuen Staffeln bekommen. Sie sind trotzdem gesehen.
+
+Hinweis: `follow: 1` heißt, er möchte bei dieser laufenden Serie über neue Staffeln informiert werden. Ohne `follow` keine Staffel-Meldungen zu laufenden Serien.

@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 16 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 17 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -371,7 +371,12 @@ details.more .cards{margin-top:12px}
     var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(show.title+' Trailer deutsch');
     var links=(TM&&!show.compact)?[]:[el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')];
     var rows=[el('div',{class:'trow'},sel,stars(show),links)];
-    if(m.rating>0&&!(m.seen>0)&&show.seasons!==0)rows.push(el('div',{class:'trow'},el('span',{class:'progress',text:'Hake unten die gesehenen Staffeln ab, dann meldet die App neue Staffeln.'})));
+    if((m.rating>0||m.seen>0||m.status==='seen'||m.status==='watching')&&show.seasons!==0){
+      var cb=el('input',{type:'checkbox',id:id+'f'});cb.checked=!m.nofollow;
+      cb.addEventListener('change',function(){save(show,{nofollow:cb.checked?0:1})});
+      rows.push(el('div',{class:'trow'},el('label',{for:id+'f',class:'meta'},cb,' Neue Staffeln melden')));
+    }
+    if(m.rating>0&&!(m.seen>0)&&show.seasons!==0&&!m.nofollow)rows.push(el('div',{class:'trow'},el('span',{class:'progress',text:'Hake unten die gesehenen Staffeln ab, dann meldet die App neue Staffeln.'})));
     if(show.seasons!==0){rows.push(el('div',{class:'trow'},seasonsUI(show)));var pt=progressText(show);if(pt)rows.push(el('div',{class:'trow'},pt))}
     return el('div',{class:'track'},rows);
   }
@@ -438,7 +443,7 @@ details.more .cards{margin-top:12px}
   }
 
   function newSeasons(){
-    var ids=Object.keys(S.mine).filter(function(id){var m=S.mine[id];return m.status!=='skip'&&m.status!=='unseen'&&(m.rating>0||m.seen>0||m.status==='seen'||m.status==='watching')});
+    var ids=Object.keys(S.mine).filter(function(id){var m=S.mine[id];return !m.nofollow&&m.status!=='skip'&&m.status!=='unseen'&&(m.rating>0||m.seen>0||m.status==='seen'||m.status==='watching')});
     if(!ids.length||!TM)return null;
     var box=el('div',{hidden:true});
     Promise.all(ids.map(function(id){var m=S.mine[id];return info({id:id,title:m.title||id}).then(function(o){return {id:id,m:m,o:o}})})).then(function(rs){
@@ -446,7 +451,7 @@ details.more .cards{margin-top:12px}
       rs.forEach(function(r){
         var o=r.o,k=r.m.seen||0;if(!o||!o.rel)return;
         if(k>0&&o.rel>k)miss.push({m:r.m,k:k,o:o});
-        else if(k>0&&o.st==='run')waiting.push(r.m.title+' (Staffel '+(k+1)+')');
+        else if(k>0&&o.st==='run')waiting.push(r.m);
         else if(k===0&&o.rel>1)catchup.push({id:r.id,m:r.m,o:o});
       });
       if(!miss.length&&!catchup.length&&!waiting.length)return;
@@ -460,17 +465,23 @@ details.more .cards{margin-top:12px}
           var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(k+1)+' Trailer deutsch');
           list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
             el('p',{class:'note',text:txt+' Du bist bei Staffel '+k+' von '+rel+'.'}),
-            el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')));
+            el('div',{class:'trow'},el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗'),el('button',{class:'btn',type:'button',text:'Nicht mehr melden',onclick:function(){save({id:f.m.id,title:f.m.title},{nofollow:1})}}))));
         });
         box.appendChild(el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:'Hier fehlen dir Staffeln'}),el('span',{text:'Weiterschauen oder neue Staffel'})),list));
       }
-      if(waiting.length)box.appendChild(el('p',{class:'meta',style:'margin-top:12px',text:'Du wartest auf: '+waiting.join(', ')+'.'}));
+      if(waiting.length){
+        var wl=el('div',{class:'trow',style:'margin-top:12px'},el('span',{class:'meta',text:'Du wartest auf:'}));
+        waiting.forEach(function(w){wl.appendChild(el('button',{class:'btn',type:'button','aria-label':w.title+' nicht mehr melden',title:'Antippen: nicht mehr melden',text:w.title+' ('+((w.seen||0)+1)+') ✕',onclick:function(){save({id:w.id,title:w.title},{nofollow:1})}}))});
+        box.appendChild(wl);
+        box.appendChild(el('p',{class:'meta',text:'Antippen, wenn dich neue Staffeln einer Serie nicht interessieren.'}));
+      }
       if(catchup.length){
         var d=el('details',{class:'more',open:S.catchOpen!==false},el('summary',{text:'Wie weit bist du? ('+catchup.length+' Serien)'}));
         d.addEventListener('toggle',function(){S.catchOpen=d.open});
         d.appendChild(el('p',{class:'meta',text:'Tippe die letzte Staffel an, die du gesehen hast. Dann zeigt die App dir, was noch fehlt.'}));
         catchup.forEach(function(c){
           var row=el('div',{class:'trow',style:'align-items:center;margin:8px 0'},el('strong',{text:c.m.title+' '}));
+          row.appendChild(el('button',{class:'btn',type:'button','aria-label':c.m.title+' nicht verfolgen',text:'Egal',onclick:function(){save({id:c.id,title:c.m.title},{nofollow:1})}}));
           for(var i=1;i<=c.o.rel;i++)(function(s){row.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':'false','aria-label':c.m.title+': Staffel '+s+' ist die letzte gesehene',text:'S'+s,onclick:function(){save({id:c.id,title:c.m.title},{seen:s})}}))})(i);
           d.appendChild(row);
         });
@@ -651,7 +662,7 @@ details.more .cards{margin-top:12px}
     $('syncbtn').hidden=false;
     ghPull();
     $('export').onclick=function(){
-      var out=Object.keys(S.mine).map(function(k){var m=S.mine[k];return {id:m.id,title:m.title,status:m.status||'',seen:m.seen||0,rating:m.rating||0}});
+      var out=Object.keys(S.mine).map(function(k){var m=S.mine[k];return {id:m.id,title:m.title,status:m.status||'',seen:m.seen||0,rating:m.rating||0,nofollow:m.nofollow?1:0}});
       var t=JSON.stringify(out);
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){setSync('Liste kopiert. Füge sie in den Chat mit Claude ein.')}).catch(function(){setSync('Kopieren nicht möglich.',true)});
     };

@@ -13,64 +13,82 @@
    "id": "house-of-the-dragon",
    "title": "House of the Dragon",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 3,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "designated-survivor",
    "title": "Designated Survivor",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 3,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-walking-dead",
    "title": "The Walking Dead",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 11,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-expanse",
    "title": "The Expanse",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 6,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-witcher",
    "title": "The Witcher",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 4,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "foundation",
    "title": "Foundation",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 3,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "peaky-blinders",
    "title": "Peaky Blinders",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 6,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "ozark",
    "title": "Ozark",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 4,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-last-of-us",
    "title": "The Last of Us",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 2,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "chernobyl",
@@ -83,15 +101,19 @@
    "id": "die-sopranos",
    "title": "Die Sopranos",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 6,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "sherlock",
    "title": "Sherlock",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 4,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "arcane",
@@ -104,143 +126,181 @@
    "id": "narcos",
    "title": "Narcos",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 3,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "haus-des-geldes",
    "title": "Haus des Geldes",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 3,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "westworld",
    "title": "Westworld",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 4,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "lost",
    "title": "Lost",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 6,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-100",
    "title": "The 100",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 7,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-man-in-the-high-castle",
    "title": "The Man in the High Castle",
    "status": "seen",
-   "seen": 0,
-   "rating": 2
+   "seen": 4,
+   "rating": 2,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "dexter",
    "title": "Dexter",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 8,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "prison-break",
    "title": "Prison Break",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 5,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "house-of-cards",
    "title": "House of Cards",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 6,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "vikings",
    "title": "Vikings",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 6,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "yellowstone",
    "title": "Yellowstone",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 5,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "squid-game",
    "title": "Squid Game",
    "status": "seen",
-   "seen": 0,
-   "rating": 3
+   "seen": 3,
+   "rating": 3,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "babylon-berlin",
    "title": "Babylon Berlin",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 4,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "das-boot",
    "title": "Das Boot",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 4,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "the-mandalorian",
    "title": "The Mandalorian",
    "status": "seen",
-   "seen": 0,
-   "rating": 5
+   "seen": 3,
+   "rating": 5,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "andor",
    "title": "Andor",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 2,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "silo",
    "title": "Silo",
    "status": "seen",
-   "seen": 0,
-   "rating": 4
+   "seen": 3,
+   "rating": 4,
+   "nofollow": 0,
+   "updated": "2026-12-20"
   },
   {
    "id": "mayor-of-kingstown",
    "title": "Mayor of Kingstown",
    "status": "seen",
-   "seen": 0,
-   "rating": 3
+   "seen": 4,
+   "rating": 3,
+   "nofollow": 1,
+   "updated": "2026-12-20"
   },
   {
    "id": "24",
    "title": "24",
    "status": "seen",
-   "seen": 0,
+   "seen": 9,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "true-detective",
    "title": "True Detective",
    "status": "seen",
-   "seen": 0,
+   "seen": 4,
    "rating": 5,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 1
   },
   {
    "id": "fargo",
@@ -270,17 +330,19 @@
    "id": "breaking-bad",
    "title": "Breaking Bad",
    "status": "seen",
-   "seen": 0,
+   "seen": 5,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "the-x-files",
    "title": "The X-Files",
    "status": "seen",
-   "seen": 0,
+   "seen": 11,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "twin-peaks",
@@ -294,17 +356,19 @@
    "id": "supernatural",
    "title": "Supernatural",
    "status": "seen",
-   "seen": 0,
+   "seen": 15,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "the-leftovers",
    "title": "The Leftovers",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "mr-robot",
@@ -318,17 +382,19 @@
    "id": "hannibal",
    "title": "Hannibal",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "homeland",
    "title": "Homeland",
    "status": "seen",
-   "seen": 0,
+   "seen": 8,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "succession",
@@ -358,9 +424,10 @@
    "id": "rome",
    "title": "Rome",
    "status": "seen",
-   "seen": 0,
+   "seen": 2,
    "rating": 2,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "boardwalk-empire",
@@ -414,9 +481,10 @@
    "id": "luther",
    "title": "Luther",
    "status": "seen",
-   "seen": 0,
+   "seen": 5,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "outlander",
@@ -438,17 +506,19 @@
    "id": "spartacus",
    "title": "Spartacus",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "jack-ryan",
    "title": "Jack Ryan",
    "status": "seen",
-   "seen": 0,
+   "seen": 4,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "sh-gun",
@@ -654,9 +724,10 @@
    "id": "sons-of-anarchy",
    "title": "Sons of Anarchy",
    "status": "seen",
-   "seen": 0,
+   "seen": 7,
    "rating": 5,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "the-shield",
@@ -678,9 +749,10 @@
    "id": "narcos-mexico",
    "title": "Narcos: Mexico",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "person-of-interest",
@@ -726,17 +798,19 @@
    "id": "fear-the-walking-dead",
    "title": "Fear the Walking Dead",
    "status": "seen",
-   "seen": 0,
+   "seen": 8,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "z-nation",
    "title": "Z Nation",
    "status": "seen",
-   "seen": 0,
+   "seen": 5,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "grimm",
@@ -782,9 +856,10 @@
    "id": "travelers",
    "title": "Travelers",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "12-monkeys",
@@ -798,9 +873,10 @@
    "id": "colony",
    "title": "Colony",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "banshee",
@@ -822,17 +898,19 @@
    "id": "the-blacklist",
    "title": "The Blacklist",
    "status": "seen",
-   "seen": 0,
+   "seen": 10,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "castle",
    "title": "Castle",
    "status": "seen",
-   "seen": 0,
+   "seen": 8,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "the-mentalist",
@@ -846,33 +924,37 @@
    "id": "bones",
    "title": "Bones",
    "status": "seen",
-   "seen": 0,
+   "seen": 12,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "criminal-minds",
    "title": "Criminal Minds",
    "status": "seen",
-   "seen": 0,
+   "seen": 19,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 1
   },
   {
    "id": "navy-cis",
    "title": "Navy CIS",
    "status": "seen",
-   "seen": 0,
+   "seen": 24,
    "rating": 3,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 1
   },
   {
    "id": "the-handmaid-s-tale",
    "title": "The Handmaid's Tale",
    "status": "seen",
-   "seen": 0,
+   "seen": 6,
    "rating": 2,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "the-wheel-of-time",
@@ -950,9 +1032,10 @@
    "id": "star-trek-discovery",
    "title": "Star Trek: Discovery",
    "status": "seen",
-   "seen": 0,
+   "seen": 5,
    "rating": 5,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "star-trek-picard",
@@ -1014,9 +1097,10 @@
    "id": "gangs-of-london",
    "title": "Gangs of London",
    "status": "seen",
-   "seen": 0,
+   "seen": 3,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 1
   },
   {
    "id": "top-boy",
@@ -1078,16 +1162,27 @@
    "id": "dr-house",
    "title": "Dr. House",
    "status": "seen",
-   "seen": 0,
+   "seen": 8,
    "rating": 4,
-   "updated": "2026-12-20"
+   "updated": "2026-12-20",
+   "nofollow": 0
   },
   {
    "id": "grey-s-anatomy",
    "title": "Grey's Anatomy",
    "status": "seen",
-   "seen": 0,
+   "seen": 23,
    "rating": 3,
+   "updated": "2026-12-20",
+   "nofollow": 1
+  },
+  {
+   "id": "fallout",
+   "title": "Fallout",
+   "status": "seen",
+   "seen": 2,
+   "rating": 5,
+   "nofollow": 0,
    "updated": "2026-12-20"
   }
  ]

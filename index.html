@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <div class="toprow">
     <span class="kicker" id="kicker">Lade Ausgabe</span>
-    <span class="ver" id="ver">Version 15 · 20.12.2026</span>
+    <span class="ver" id="ver">Version 16 · 20.12.2026</span>
     <span class="btns"><button class="btn" id="syncbtn" type="button" hidden>Sync einrichten</button><button class="btn" id="export" type="button" hidden>Liste kopieren</button></span>
   </div>
   <h1>Serien-Tracker</h1>
@@ -438,29 +438,45 @@ details.more .cards{margin-top:12px}
   }
 
   function newSeasons(){
-    var ids=Object.keys(S.mine).filter(function(id){var m=S.mine[id];return m.seen>0&&m.status!=='skip'});
+    var ids=Object.keys(S.mine).filter(function(id){var m=S.mine[id];return m.status!=='skip'&&m.status!=='unseen'&&(m.rating>0||m.seen>0||m.status==='seen'||m.status==='watching')});
     if(!ids.length||!TM)return null;
-    var box=el('section',{class:'sec',hidden:true});
-    var list=el('div',{class:'cards'}),wait=el('p',{class:'meta'});
-    Promise.all(ids.map(function(id){var m=S.mine[id];return info({id:id,title:m.title||id}).then(function(o){return {m:m,o:o}})})).then(function(rs){
-      var fresh=[],waiting=[];
+    var box=el('div',{hidden:true});
+    Promise.all(ids.map(function(id){var m=S.mine[id];return info({id:id,title:m.title||id}).then(function(o){return {id:id,m:m,o:o}})})).then(function(rs){
+      var miss=[],catchup=[],waiting=[];
       rs.forEach(function(r){
-        var o=r.o,k=r.m.seen||0;if(!o||!o.tot||o.st==='end')return;
-        if(o.rel>k)fresh.push({m:r.m,k:k,rel:o.rel});else if(o.st==='run')waiting.push(r.m.title+' (Staffel '+(k+1)+')');
+        var o=r.o,k=r.m.seen||0;if(!o||!o.rel)return;
+        if(k>0&&o.rel>k)miss.push({m:r.m,k:k,o:o});
+        else if(k>0&&o.st==='run')waiting.push(r.m.title+' (Staffel '+(k+1)+')');
+        else if(k===0&&o.rel>1)catchup.push({id:r.id,m:r.m,o:o});
       });
-      if(!fresh.length&&!waiting.length)return;
+      if(!miss.length&&!catchup.length&&!waiting.length)return;
       box.hidden=false;
-      fresh.forEach(function(f){
-        var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(f.k+1)+' Trailer deutsch');
-        list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
-          el('p',{class:'note',text:(f.rel-f.k===1?'Staffel '+(f.k+1)+' ist erschienen.':'Staffeln '+(f.k+1)+' bis '+f.rel+' sind erschienen.')+' Du bist bei Staffel '+f.k+'.'}),
-          el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')));
-      });
-      if(waiting.length)wait.textContent='Du wartest auf: '+waiting.join(', ')+'.';
-      if(!fresh.length)list.hidden=true;
+      if(miss.length){
+        var list=el('div',{class:'cards'});
+        miss.forEach(function(f){
+          var rel=f.o.rel,k=f.k,one=rel-k===1,end=f.o.st==='end';
+          var txt=end?(one?'Dir fehlt noch Staffel '+rel+'.':'Dir fehlen noch die Staffeln '+(k+1)+' bis '+rel+'.')+' Die Serie ist abgeschlossen.'
+                      :(one?'Staffel '+rel+' ist erschienen.':'Die Staffeln '+(k+1)+' bis '+rel+' sind erschienen.');
+          var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(f.m.title+' Staffel '+(k+1)+' Trailer deutsch');
+          list.appendChild(el('article',{class:'card hot'},el('h3',{text:f.m.title}),
+            el('p',{class:'note',text:txt+' Du bist bei Staffel '+k+' von '+rel+'.'}),
+            el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')));
+        });
+        box.appendChild(el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:'Hier fehlen dir Staffeln'}),el('span',{text:'Weiterschauen oder neue Staffel'})),list));
+      }
+      if(waiting.length)box.appendChild(el('p',{class:'meta',style:'margin-top:12px',text:'Du wartest auf: '+waiting.join(', ')+'.'}));
+      if(catchup.length){
+        var d=el('details',{class:'more',open:S.catchOpen!==false},el('summary',{text:'Wie weit bist du? ('+catchup.length+' Serien)'}));
+        d.addEventListener('toggle',function(){S.catchOpen=d.open});
+        d.appendChild(el('p',{class:'meta',text:'Tippe die letzte Staffel an, die du gesehen hast. Dann zeigt die App dir, was noch fehlt.'}));
+        catchup.forEach(function(c){
+          var row=el('div',{class:'trow',style:'align-items:center;margin:8px 0'},el('strong',{text:c.m.title+' '}));
+          for(var i=1;i<=c.o.rel;i++)(function(s){row.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':'false','aria-label':c.m.title+': Staffel '+s+' ist die letzte gesehene',text:'S'+s,onclick:function(){save({id:c.id,title:c.m.title},{seen:s})}}))})(i);
+          d.appendChild(row);
+        });
+        box.appendChild(d);
+      }
     });
-    box.appendChild(el('div',{class:'sec-head'},el('h2',{text:'Neue Staffeln für dich'}),el('span',{text:'Staffeln, die du noch nicht gesehen hast'})));
-    box.appendChild(list);box.appendChild(wait);
     return box;
   }
   function viewWoche(root){

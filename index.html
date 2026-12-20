@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serien-Tracker</title>
+<meta name="claude:search" content="Persönlicher Serien-Tracker auf Deutsch in dunkler Optik. Zeigt wöchentliche Tipps für Netflix, Prime Video, Apple TV und Paramount+, die beliebtesten Serien aller Zeiten und eine eigene Liste. Serien lassen sich nach Anbieter filtern, mit Staffelfortschritt abhaken und mit Sternen bewerten.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0a0e17">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: schmale Programmheft-Spalte in dunkel, Tabs oben, Anbieter-Filter darunter, Karten mit Tracker-Leiste */
+:root{--bg:#0a0e17;--card:#131a2a;--card2:#19223a;--ink:#e8ecf5;--muted:#94a0b8;--line:#243049;--accent:#ff6f4f;--star:#ffc24a;--nf:#ff5a61;--pv:#5db6f5;--at:#d1d1d6;--pp:#7ea2ff;--disp:'Barlow Condensed','Arial Narrow',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.top{display:flex;flex-direction:column;gap:8px;padding-bottom:16px;border-bottom:4px solid var(--ink)}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kicker{font:600 13px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.top h1{font-size:clamp(44px,12vw,64px)}
+.sync{font-size:13px;color:var(--muted)}
+.sync.bad{color:var(--accent)}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#1a0d09;font-weight:600}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;overflow-x:auto}
+.tab{flex:1 0 auto;background:transparent;border:0;border-bottom:3px solid var(--line);padding:10px 14px;cursor:pointer;font:700 22px/1 var(--disp);color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.chipbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.hide{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:8px 0 0}
+.hide input{width:18px;height:18px;accent-color:var(--accent)}
+</style>
+<main class="wrap">
+<header class="top">
+  <div class="toprow">
+    <span class="kicker" id="kicker">Lade Ausgabe</span>
+    <button class="btn" id="export" type="button" hidden>Bewertungen kopieren</button>
+  </div>
+  <h1>Serien-Tracker</h1>
+  <span class="sync" id="sync">Verbinde mit deinem Speicher</span>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Bereiche">
+  <button class="tab" role="tab" id="tab-woche" data-tab="woche">Diese Woche</button>
+  <button class="tab" role="tab" id="tab-klassiker" data-tab="klassiker">Klassiker</button>
+  <button class="tab" role="tab" id="tab-meine" data-tab="meine">Meine Serien</button>
+</nav>
+<div class="filters" id="filters" role="group" aria-label="Anbieter"></div>
+<label class="hide" id="hideRow"><input type="checkbox" id="hideSeen"> Gesehene ausblenden</label>
+
+<style>
+.add{display:none;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.add.on{display:flex}
+.add input[type=text]{flex:1 1 220px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.add select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.lead{margin:14px 0 0;color:var(--muted);font-size:15px}
+.sec{margin-top:32px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+.sec-head h2{font-size:30px}
+.sec-head span{font-size:13px;color:var(--muted);text-align:right}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.hot{border-color:var(--accent);border-width:2px}
+.card.dim{opacity:.82}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge{--c:var(--ink);font:600 12px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);white-space:nowrap}
+.nf{--c:var(--nf)}.pv{--c:var(--pv)}.at{--c:var(--at)}.pp{--c:var(--pp)}.none{--c:var(--muted)}
+.meta{font-size:13px;color:var(--muted)}
+.card h3{font-size:28px}
+.card p{margin:0}
+.card .note{font-size:15px}
+.fit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font-weight:500;color:var(--ink);padding:4px 8px;border-radius:4px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.flag{font:600 12px/1 var(--body);letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
+.flag.no{color:var(--muted)}
+.dateblock{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:start}
+.d{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;text-align:center;border-right:2px solid var(--ink);padding-right:12px;font-variant-numeric:tabular-nums}
+.d small{display:block;font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.dateblock .body{display:flex;flex-direction:column;gap:8px;min-width:0}
+</style>
+<style>
+.track{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.track select{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px}
+.seasons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sbtn{min-width:40px;height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:14px}
+.sbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a0d09}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:18px;line-height:1}
+.progress{font-size:14px;color:var(--muted)}
+.progress strong{color:var(--ink);font-weight:600}
+.stars{display:flex;gap:2px}
+.star{width:34px;height:34px;border:0;background:transparent;cursor:pointer;font-size:24px;line-height:1;color:var(--line)}
+.star.on{color:var(--star)}
+.trailer{margin-left:auto;font-size:14px;font-weight:600}
+.cover{height:92px;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line)}
+.cover .ct{font:700 30px/1 var(--disp);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cover .cp{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.media{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--card2)}
+.media[hidden]{display:none}
+.media img,.media iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,14,23,.72);color:#fff;font-size:26px;cursor:pointer;padding-left:5px}
+.play:hover{background:var(--accent);color:#1a0d09}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+details.more{margin-top:22px}
+details.more summary{cursor:pointer;font:700 24px/1 var(--disp);padding:8px 0;border-bottom:2px solid var(--line)}
+details.more .cards{margin-top:12px}
+.src{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted)}
+.src h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+.src ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.src p{margin:12px 0 0}
+</style>
+<form class="add" id="addForm">
+  <input type="text" id="addTitle" placeholder="Serie hinzufügen, die du schon kennst" aria-label="Serientitel" autocomplete="off">
+  <select id="addProv" aria-label="Anbieter">
+    <option value="">Anbieter unbekannt</option>
+    <option value="nf">Netflix</option>
+    <option value="pv">Prime Video</option>
+    <option value="at">Apple TV</option>
+    <option value="pp">Paramount+</option>
+  </select>
+  <button class="btn main" type="submit">Hinzufügen</button>
+</form>
+<div id="view" aria-live="polite"></div>
+<footer class="src" id="src"></footer>
+</main>
+
+<script>
+(function(){
+  var PROV={nf:'Netflix',pv:'Prime Video',at:'Apple TV',pp:'Paramount+'};
+  var STATUS=[['','Kein Status'],['want','Will ich sehen'],['watching','Schaue ich gerade'],['seen','Gesehen'],['skip','Nicht mein Ding']];
+  var S={tab:'woche',prov:'all',hide:false,mine:{},loaded:false};
+  var DATA=null,ALL=null,db=null,uid=0;
+  var $=function(id){return document.getElementById(id)};
+
+  function el(tag,attrs){
+    var e=document.createElement(tag);
+    if(attrs){for(var k in attrs){var v=attrs[k];
+      if(k==='class')e.className=v;
+      else if(k==='text')e.textContent=v;
+      else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);
+      else if(v===true)e.setAttribute(k,'');
+      else if(v!==false&&v!=null)e.setAttribute(k,v);}}
+    function add(c){if(c==null||c===false)return;
+      if(Array.isArray(c)){c.forEach(add);return}
+      e.appendChild(typeof c==='string'?document.createTextNode(c):c);}
+    for(var i=2;i<arguments.length;i++)add(arguments[i]);
+    return e;
+  }
+  function slug(t){return t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'serie'}
+  function mine(id){return S.mine[id]||{}}
+  function setSync(t,bad){var s=$('sync');s.textContent=t;s.className='sync'+(bad?' bad':'')}
+
+  /* Speichern: im Browser dieses Geräts */
+  function persist(){try{localStorage.setItem('serien.mine',JSON.stringify(S.mine))}catch(e){setSync('Speichern im Browser nicht möglich.',true)}}
+  function save(show,patch){
+    var cur=Object.assign({id:show.id,title:show.title,provider:show.provider||'',genre:show.genre||''},S.mine[show.id]||{},patch,{updated:new Date().toISOString()});
+    S.mine[show.id]=cur;persist();setSync('Gespeichert auf diesem Gerät');render();
+  }
+
+  /* TMDB: Bild und Trailer je Serie */
+  var TM=(window.SERIEN_CONFIG||{}).tmdbKey||'';
+  var cache={};try{cache=JSON.parse(localStorage.getItem('serien.tmdb')||'{}')}catch(e){}
+  function tmGet(path,params){
+    var u='https://api.themoviedb.org/3'+path+'?'+params,o={};
+    if(TM.length>40)o.headers={Authorization:'Bearer '+TM};else u+='&api_key='+encodeURIComponent(TM);
+    return fetch(u,o).then(function(r){return r.json()});
+  }
+  function pick(l){return l.filter(function(x){return x.site==='YouTube'&&x.type==='Trailer'})[0]||l.filter(function(x){return x.site==='YouTube'&&x.type==='Teaser'})[0]}
+  function info(show){
+    if(!TM)return Promise.resolve(null);
+    if(cache[show.id])return Promise.resolve(cache[show.id]);
+    return tmGet('/search/tv','query='+encodeURIComponent(show.title)+'&language=de-DE').then(function(r){
+      var hit=(r.results||[])[0];if(!hit)return null;
+      return tmGet('/tv/'+hit.id+'/videos','language=de-DE').then(function(v){
+        var t=pick(v.results||[]);if(t)return t;
+        return tmGet('/tv/'+hit.id+'/videos','language=en-US').then(function(v2){return pick(v2.results||[])});
+      }).then(function(t){
+        var o={img:hit.backdrop_path||hit.poster_path||'',yt:t?t.key:''};
+        cache[show.id]=o;try{localStorage.setItem('serien.tmdb',JSON.stringify(cache))}catch(e){}
+        return o;
+      });
+    }).catch(function(){return null});
+  }
+  function media(show){
+    var box=el('div',{class:'media',hidden:true});
+    info(show).then(function(o){
+      if(!o||(!o.img&&!o.yt))return;
+      box.hidden=false;
+      if(o.img){var im=el('img',{src:'https://image.tmdb.org/t/p/w780'+o.img,alt:'',loading:'lazy'});box.appendChild(im)}
+      if(o.yt){
+        var pb=el('button',{class:'play',type:'button','aria-label':'Trailer abspielen: '+show.title,text:'▶'});
+        pb.addEventListener('click',function(){
+          box.textContent='';box.classList.add('on');
+          box.appendChild(el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+o.yt+'?autoplay=1&rel=0',title:'Trailer '+show.title,allow:'autoplay; encrypted-media; picture-in-picture',allowfullscreen:true}));
+        });
+        box.appendChild(pb);
+      }
+    });
+    return box;
+  }
+
+  function stars(show){
+    var cur=mine(show.id).rating||0;
+    var wrap=el('div',{class:'stars',role:'group','aria-label':'Bewertung'});
+    for(var i=1;i<=5;i++)(function(n){
+      wrap.appendChild(el('button',{class:'star'+(n<=cur?' on':''),type:'button','aria-label':n+' von 5 Sternen','aria-pressed':String(n===cur),text:'★',onclick:function(){
+        var r=(cur===n)?0:n;var p={rating:r};
+        if(r>0&&!mine(show.id).status)p.status='seen';
+        save(show,p)}}));
+    })(i);
+    return wrap;
+  }
+  function seasonsUI(show){
+    var m=mine(show.id),k=m.seen||0,n=show.seasons;
+    var box=el('div',{class:'seasons'});
+    function setSeen(v){
+      var p={seen:v},st=m.status||'';
+      if(n&&v>=n&&n>0)p.status='seen';
+      else if(v>0&&(st===''||st==='want'))p.status='watching';
+      save(show,p);
+    }
+    if(n){
+      for(var i=1;i<=n;i++)(function(s){
+        box.appendChild(el('button',{class:'sbtn',type:'button','aria-pressed':String(s<=k),'aria-label':'Staffel '+s+' gesehen bis hier',text:'S'+s,onclick:function(){setSeen(k===s?s-1:s)}}));
+      })(i);
+    }else{
+      box.appendChild(el('div',{class:'stepper'},
+        el('button',{type:'button','aria-label':'Eine Staffel weniger',text:'−',onclick:function(){setSeen(Math.max(0,k-1))}}),
+        el('span',{class:'progress',text:'Staffel '+k}),
+        el('button',{type:'button','aria-label':'Eine Staffel mehr',text:'+',onclick:function(){setSeen(Math.min(30,k+1))}})));
+    }
+    return box;
+  }
+  function progressText(show){
+    var m=mine(show.id),k=m.seen||0,n=show.seasons;
+    if(m.status==='skip')return el('span',{class:'progress',text:'Abgehakt, wird nicht mehr vorgeschlagen.'});
+    if(n&&k>=n)return el('span',{class:'progress'},el('strong',{text:'Alle bisherigen Staffeln gesehen.'}));
+    if(k>0)return el('span',{class:'progress'},'Weiter mit ',el('strong',{text:'Staffel '+(k+1)}),n?' von '+n+'.':'.');
+    if(n)return el('span',{class:'progress',text:'Noch nicht begonnen, '+n+(n===1?' Staffel':' Staffeln')+' verfügbar.'});
+    return null;
+  }
+  function tracker(show){
+    var m=mine(show.id),id='st'+(++uid);
+    var sel=el('select',{id:id,'aria-label':'Status'});
+    STATUS.forEach(function(o){var op=el('option',{value:o[0],text:o[1]});if((m.status||'')===o[0])op.selected=true;sel.appendChild(op)});
+    sel.addEventListener('change',function(){save(show,{status:sel.value})});
+    var yt='https://www.youtube.com/results?search_query='+encodeURIComponent(show.title+' Trailer deutsch');
+    var links=TM?[]:[el('a',{class:'trailer',href:yt,target:'_blank',rel:'noopener noreferrer'},'Trailer ↗')];
+    var rows=[el('div',{class:'trow'},sel,stars(show),links)];
+    if(show.seasons!==0){rows.push(el('div',{class:'trow'},seasonsUI(show)));var pt=progressText(show);if(pt)rows.push(el('div',{class:'trow'},pt))}
+    return el('div',{class:'track'},rows);
+  }
+  function badge(show){
+    if(show.provider)return el('span',{class:'badge '+show.provider,text:PROV[show.provider]});
+    return el('span',{class:'badge none',text:'Nicht in deinen Abos'});
+  }
+  function card(show,item,opt){
+    item=item||{};opt=opt||{};
+    var body=[];
+    var top=el('div',{class:'card-top'},badge(show),el('span',{class:'meta',text:[show.genre,show.meta].filter(Boolean).join(' · ')}));
+    body.push(top);
+    body.push(media(show));
+    body.push(el('h3',{text:show.title}));
+    var text=item.note||(opt.long?show.why:'')||(opt.why?show.why:'');
+    if(text)body.push(el('p',{class:'note',text:text}));
+    if(opt.where)body.push(el('p',{class:'note',text:opt.where}));
+    if(item.flagText)body.push(el('span',{class:'flag'+(item.flag==='no'?' no':''),text:item.flagText}));
+    if(opt.fits&&show.fits&&show.fits.length){
+      var f=el('div',{class:'fit'},'Passt zu: ');
+      show.fits.forEach(function(x){f.appendChild(el('span',{class:'chip',text:x}))});
+      body.push(f);
+    }
+    body.push(tracker(show));
+    if(item.day){
+      return el('article',{class:'card dateblock'+(item.hot?' hot':'')},
+        el('div',{class:'d'},item.day,el('small',{text:item.mon})),
+        el('div',{class:'body'},body));
+    }
+    return el('article',{class:'card'+(opt.dim?' dim':'')},body);
+  }
+
+  function visible(show){
+    if(S.prov!=='all'&&show.provider!==S.prov)return false;
+    if(S.hide&&mine(show.id).status==='seen')return false;
+    return true;
+  }
+  function withId(id,src){var s=src[id];return s?Object.assign({id:id},s):null}
+  function section(title,sub,cards){
+    if(!cards.length)return null;
+    return el('section',{class:'sec'},el('div',{class:'sec-head'},el('h2',{text:title}),el('span',{text:sub})),el('div',{class:'cards'},cards));
+  }
+
+  function viewWoche(root){
+    var sc=DATA.sections,out=[];
+    function build(key,opt){
+      return (sc[key]||[]).map(function(it){var s=withId(it.id,DATA.shows);return s&&visible(s)?card(s,it,opt):null}).filter(Boolean);
+    }
+    out.push(section('Für deinen Geschmack','Tipps der Woche',build('tipp',{long:true,fits:true})));
+    out.push(section('Letzte Woche vorn','Platz 1 je Anbieter, Charts vom 18.12.',build('woche',{})));
+    out.push(section('Letzter Monat stark','Mitte November bis Mitte Dezember',build('monat',{})));
+    out.push(section('Neu und bald','Bis 22. Januar 2027',build('soon',{why:true})));
+    out.push(section('Schon gesehen?','Bewerte, was du kennst',build('ask',{why:true,fits:true})));
+    var any=out.filter(Boolean);
+    if(!any.length)root.appendChild(el('div',{class:'empty',text:'Hier ist bei diesem Filter nichts offen. Schau bei den Klassikern vorbei oder blende die Gesehenen wieder ein.'}));
+    any.forEach(function(x){root.appendChild(x)});
+  }
+  function viewKlassiker(root){
+    root.appendChild(el('p',{class:'lead',text:ALL.note}));
+    var mineL=[],others=[];
+    ALL.shows.forEach(function(s){
+      if(s.provider){if(visible(s))mineL.push(card(s,null,{why:true,where:'Läuft bei '+s.where+'.',dim:false}))}
+      else if(S.prov==='all'&&visible(s))others.push(card(s,null,{why:true,where:'Läuft: '+s.where+'.',dim:true}));
+    });
+    var sec=section('Beliebteste Serien aller Zeiten','Bei deinen Anbietern',mineL);
+    if(sec)root.appendChild(sec);else root.appendChild(el('div',{class:'empty',text:'Bei diesem Anbieter ist noch keine Klassiker-Serie geprüft. Die Liste wächst mit jeder Wochenausgabe.'}));
+    if(others.length){
+      var d=el('details',{class:'more'},el('summary',{text:'Nicht in deinen Abos ('+others.length+')'}),el('div',{class:'cards'},others));
+      root.appendChild(d);
+    }
+  }
+  function viewMeine(root){
+    var map={};
+    Object.keys(DATA.known).forEach(function(id){map[id]=Object.assign({id:id},DATA.known[id])});
+    Object.keys(DATA.shows).forEach(function(id){if(mine(id).status||mine(id).rating||mine(id).seen)map[id]=Object.assign({id:id},DATA.shows[id])});
+    ALL.shows.forEach(function(s){if(mine(s.id).status||mine(s.id).rating||mine(s.id).seen)map[s.id]=s});
+    Object.keys(S.mine).forEach(function(id){
+      if(!map[id]){var m=S.mine[id];map[id]={id:id,title:m.title||id,provider:m.provider||null,genre:m.genre||'',meta:'Von dir hinzugefügt',seasons:null}}
+    });
+    var list=Object.keys(map).map(function(k){return map[k]}).filter(visible);
+    var order={watching:0,want:1,'':2,seen:3,skip:4};
+    list.sort(function(a,b){
+      var sa=order[mine(a.id).status||''],sb=order[mine(b.id).status||''];
+      if(sa!==sb)return sa-sb;
+      return (mine(b.id).rating||0)-(mine(a.id).rating||0)||a.title.localeCompare(b.title,'de');
+    });
+    var rated=Object.keys(S.mine).filter(function(k){return S.mine[k].rating>0}).length;
+    root.appendChild(el('p',{class:'lead',text:'Hier steht alles, was du abgehakt oder bewertet hast. Die Wochen-Tipps berücksichtigen es: Gesehenes kommt nicht wieder, gut bewertete Serien prägen die Auswahl. '+rated+(rated===1?' Serie ist':' Serien sind')+' bewertet.'}));
+    if(!list.length){root.appendChild(el('div',{class:'empty',text:'Noch nichts in der Liste. Füge oben Serien hinzu, die du schon gesehen hast.'}));return}
+    var cards=el('div',{class:'cards',style:'margin-top:14px'});
+    list.forEach(function(s){cards.appendChild(card(s,null,{}))});
+    root.appendChild(cards);
+  }
+
+  function render(){
+    if(!DATA||!ALL)return;
+    ['woche','klassiker','meine'].forEach(function(t){var b=$('tab-'+t);b.setAttribute('aria-selected',String(S.tab===t));b.tabIndex=S.tab===t?0:-1});
+    var f=$('filters');f.textContent='';
+    [['all','Alle']].concat(Object.keys(PROV).map(function(k){return [k,PROV[k]]})).forEach(function(p){
+      f.appendChild(el('button',{class:'chipbtn',type:'button','aria-pressed':String(S.prov===p[0]),text:p[1],onclick:function(){S.prov=p[0];render()}}));
+    });
+    $('hideRow').style.display=S.tab==='meine'?'none':'flex';
+    $('addForm').className='add'+(S.tab==='meine'?' on':'');
+    var root=$('view');root.textContent='';
+    uid=0;
+    if(S.tab==='woche')viewWoche(root);else if(S.tab==='klassiker')viewKlassiker(root);else viewMeine(root);
+  }
+
+  function setTab(t){S.tab=t;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render();window.scrollTo(0,0)}
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'))})});
+  $('hideSeen').addEventListener('change',function(){S.hide=this.checked;render()});
+  $('addForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=$('addTitle').value.trim();if(!t)return;
+    var p=$('addProv').value;
+    var id='c-'+slug(t);
+    save({id:id,title:t,provider:p,genre:''},{status:mine(id).status||'seen',custom:true});
+    $('addTitle').value='';
+  });
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['woche','klassiker','meine'].indexOf(h)>-1&&h!==S.tab){S.tab=h;render()}});
+
+  function boot(d){
+    d=d||{};
+    var h=location.hash.slice(1);
+    S.tab=['woche','klassiker','meine'].indexOf(h)>-1?h:(d.tab||'woche');
+    S.prov=d.prov||'all';S.hide=!!d.hide;$('hideSeen').checked=S.hide;
+    if(d.add)$('addTitle').value=d.add;
+    start();
+  }
+
+  function start(){
+    Promise.all([fetch('data/shows.json').then(function(r){return r.json()}),fetch('data/alltime.json').then(function(r){return r.json()})]).then(function(r){
+      DATA=r[0];ALL=r[1];
+      $('kicker').textContent=DATA.week+' · Stand '+DATA.updated+(DATA.label?' · '+DATA.label:'');
+      var src=$('src');src.appendChild(el('h2',{text:'Quellen'}));
+      var ul=el('ul');DATA.sources.forEach(function(s){ul.appendChild(el('li',{},el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer',text:s.title})))});
+      src.appendChild(ul);
+      src.appendChild(el('p',{text:'Anbieter und Starttermine gelten für Deutschland und können sich ändern. Bilder und Trailer stammen von TMDB und YouTube.'}));
+      try{connect()}catch(e){$('view').appendChild(el('div',{class:'empty',text:'Anzeigefehler: '+e.message}))}
+    }).catch(function(){$('view').appendChild(el('div',{class:'empty',text:'Die Daten dieser Woche konnten nicht geladen werden. Lade die Seite neu.'}));setSync('Daten nicht geladen',true)});
+  }
+
+  function connect(){
+    var raw=null;try{raw=localStorage.getItem('serien.mine')}catch(e){}
+    if(raw){try{S.mine=JSON.parse(raw)||{}}catch(e){S.mine={}}}
+    else{
+      Object.keys(DATA.known).forEach(function(id){var k=DATA.known[id];S.mine[id]={id:id,title:k.title,provider:k.provider||'',genre:k.genre||'',status:'seen',seen:k.seasons||0,rating:0,updated:new Date().toISOString()}});
+      persist();
+    }
+    setSync('Gespeichert auf diesem Gerät');
+    render();
+    $('export').hidden=false;
+    $('export').onclick=function(){
+      var out=Object.keys(S.mine).map(function(k){var m=S.mine[k];return {id:m.id,title:m.title,status:m.status||'',seen:m.seen||0,rating:m.rating||0}});
+      var t=JSON.stringify(out);
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){setSync('Liste kopiert. Füge sie in den Chat mit Claude ein.')}).catch(function(){setSync('Kopieren nicht möglich.',true)});
+    };
+  }
+
+  boot({});
+})();
+</script>
+</body>
+</html>

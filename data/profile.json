@@ -211,6 +211,20 @@
    "status": "seen",
    "seen": 0,
    "rating": 4
+  },
+  {
+   "id": "silo",
+   "title": "Silo",
+   "status": "seen",
+   "seen": 0,
+   "rating": 4
+  },
+  {
+   "id": "mayor-of-kingstown",
+   "title": "Mayor of Kingstown",
+   "status": "seen",
+   "seen": 0,
+   "rating": 3
   }
  ]
 }
